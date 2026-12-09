@@ -4,3 +4,6 @@
 CHANGELOG.md
 chrome
 config.yml
+.brisa
+.deno
+.deno-*
