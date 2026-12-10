@@ -156,6 +156,51 @@ export const RoomMessagesComponent: React.FC<Props> = ({
   // Cancels the in-flight move-up animation, if any, and returns how far
   // (in px) it had already moved the bubbles
   const cancelMoveUpRef = useRef<(() => number) | null>(null);
+  // Pivot reached by an enter animation interrupted by a new message, and the
+  // number of pending messages it was animating
+  const interruptedEnterRef = useRef<{ pivot: number; count: number } | null>(
+    null,
+  );
+
+  // Animates yPivot linearly from `from` to `to` over a fixed duration.
+  // `cancel` stops the animation and returns the value it had reached.
+  const animateYPivot = useCallback(
+    ({
+      from,
+      to,
+      duration = 500,
+      onDone,
+    }: {
+      from: number;
+      to: number;
+      duration?: number;
+      onDone: () => void;
+    }) => {
+      let current = from;
+      let elapsed = 0;
+      setYPivot(from);
+
+      const removeTask = addTask({
+        type: TickerQueue.DURATION,
+        duration,
+        onFunc: (delta) => {
+          elapsed += delta;
+          const progress = Math.min(1, elapsed / duration);
+          current = from + (to - from) * progress;
+          setYPivot(current);
+        },
+        onDone,
+      });
+
+      return {
+        cancel: () => {
+          removeTask();
+          return current;
+        },
+      };
+    },
+    [addTask, setYPivot],
+  );
 
   const hasMessages = messages.some(Boolean);
   const pendingMessagesCount = messages.filter(
@@ -175,14 +220,9 @@ export const RoomMessagesComponent: React.FC<Props> = ({
         // Skip this step if another animation is still running
         if (isEnteringRef.current || cancelMoveUpRef.current) return;
 
-        let offset = 0;
-        const removeTransitionTask = addTask({
-          type: TickerQueue.DURATION,
-          duration: 500,
-          onFunc: (delta) => {
-            offset = Math.min(BUBBLE_MESSAGE_HEIGHT, offset + delta / 10);
-            setYPivot(offset);
-          },
+        const moveUp = animateYPivot({
+          from: 0,
+          to: BUBBLE_MESSAGE_HEIGHT,
           onDone: () => {
             cancelMoveUpRef.current = null;
             setYPivot(0);
@@ -192,9 +232,8 @@ export const RoomMessagesComponent: React.FC<Props> = ({
           },
         });
         cancelMoveUpRef.current = () => {
-          removeTransitionTask();
           cancelMoveUpRef.current = null;
-          return offset;
+          return moveUp.cancel();
         };
       },
     });
@@ -206,26 +245,38 @@ export const RoomMessagesComponent: React.FC<Props> = ({
         setYPivot(0);
       }
     };
-  }, [hasMessages, addTask, setMessages, setYPivot]);
+  }, [hasMessages, addTask, animateYPivot, setMessages, setYPivot]);
 
   // Enter animation: runs whenever a new (not yet visible) message arrives
   useEffect(() => {
-    if (!pendingMessagesCount) return;
+    if (!pendingMessagesCount) {
+      interruptedEnterRef.current = null;
+      return;
+    }
 
     // The new message already pushes the bubbles up one slot, so an in-flight
     // move-up is dropped and the enter animation continues from where it was,
     // avoiding a jump of the pivot
     const movedUpOffset = cancelMoveUpRef.current?.() ?? 0;
 
+    // Same for an interrupted enter animation: resume from the pivot it had
+    // reached, shifted down by one slot for each message added since then.
+    // With no new messages (e.g. StrictMode re-running the effect) it simply
+    // resumes from where it was.
+    const interrupted = interruptedEnterRef.current;
+    interruptedEnterRef.current = null;
+    const from = interrupted
+      ? interrupted.pivot -
+        BUBBLE_MESSAGE_HEIGHT * (pendingMessagesCount - interrupted.count)
+      : -BUBBLE_MESSAGE_HEIGHT + movedUpOffset;
+
+    let isDone = false;
     isEnteringRef.current = true;
-    setYPivot(-BUBBLE_MESSAGE_HEIGHT + movedUpOffset);
-    const removeInitialTransitionTask = addTask({
-      type: TickerQueue.DURATION,
-      duration: 500,
-      onFunc: (delta) => {
-        setYPivot((y) => (y >= 0 ? 0 : y + delta / 10));
-      },
+    const enter = animateYPivot({
+      from,
+      to: 0,
       onDone: () => {
+        isDone = true;
         isEnteringRef.current = false;
         setYPivot(0);
         setMessages(($messages) =>
@@ -238,9 +289,11 @@ export const RoomMessagesComponent: React.FC<Props> = ({
 
     return () => {
       isEnteringRef.current = false;
-      removeInitialTransitionTask();
+      const pivot = enter.cancel();
+      if (!isDone)
+        interruptedEnterRef.current = { pivot, count: pendingMessagesCount };
     };
-  }, [pendingMessagesCount, addTask, setMessages, setYPivot]);
+  }, [pendingMessagesCount, animateYPivot, setMessages, setYPivot]);
 
   const renderMessages = useMemo(
     () =>
