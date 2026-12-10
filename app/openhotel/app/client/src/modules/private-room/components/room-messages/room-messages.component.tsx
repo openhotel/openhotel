@@ -190,18 +190,15 @@ export const RoomMessagesComponent: React.FC<Props> = ({
     [messages, maxMessages],
   );
 
-  return useMemo(
-    () => (
-      <ContainerComponent
-        {...containerProps}
-        pivot={{
-          ...containerProps?.pivot,
-          y: (containerProps?.pivot?.y ?? 0) + yPivot,
-        }}
-      >
-        {renderMessages}
-      </ContainerComponent>
-    ),
-    [renderMessages, containerProps, yPivot],
+  return (
+    <ContainerComponent
+      {...containerProps}
+      pivot={{
+        ...containerProps?.pivot,
+        y: (containerProps?.pivot?.y ?? 0) + yPivot,
+      }}
+    >
+      {renderMessages}
+    </ContainerComponent>
   );
 };
