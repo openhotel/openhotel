@@ -65,7 +65,7 @@ export const RoomMessagesComponent: React.FC<Props> = ({
 
       setMessages(($messages) => [message, ...$messages]);
     },
-    [setMessages, getUser, currentAccount, maxMessages],
+    [setMessages, getUser, currentAccount],
   );
 
   // Reset messages when room changes
@@ -273,7 +273,7 @@ export const RoomMessagesComponent: React.FC<Props> = ({
           />
         );
       }),
-    [messages],
+    [messages, maxMessages],
   );
 
   return useMemo(
@@ -288,6 +288,6 @@ export const RoomMessagesComponent: React.FC<Props> = ({
         {renderMessages}
       </ContainerComponent>
     ),
-    [renderMessages, containerProps],
+    [renderMessages, containerProps, yPivot],
   );
 };
