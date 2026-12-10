@@ -1,4 +1,4 @@
-export const getURL = (url: string): URL => {
-  if (!url.startsWith("http")) url += `http://${url}`;
-  return new URL(url);
-};
+const SCHEME_REGEX = /^[a-z][a-z\d+\-.]*:\/\//i;
+
+export const getURL = (url: string): URL =>
+  new URL(SCHEME_REGEX.test(url) ? url : `http://${url}`);
