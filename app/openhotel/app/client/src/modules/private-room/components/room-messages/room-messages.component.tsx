@@ -28,6 +28,13 @@ import { Size2d } from "@shared/types/size.types.ts";
 
 type Props = {} & ContainerProps;
 
+type PivotAnimation =
+  | { kind: "idle" }
+  | { kind: "moveUp"; cancel: () => void }
+  | { kind: "enter"; pendingCount: number; cancel: () => void };
+
+const IDLE_ANIMATION: PivotAnimation = { kind: "idle" };
+
 export const RoomMessagesComponent: React.FC<Props> = ({
   ...containerProps
 }) => {
@@ -42,6 +49,15 @@ export const RoomMessagesComponent: React.FC<Props> = ({
   const [messages, setMessages] = useState<RoomMessage[]>([]);
 
   const [yPivot, setYPivot] = useState<number>(0);
+  // Mirror of yPivot readable synchronously by the animations
+  const yPivotRef = useRef<number>(0);
+  const applyYPivot = useCallback(
+    (value: number) => {
+      yPivotRef.current = value;
+      setYPivot(value);
+    },
+    [setYPivot],
+  );
 
   const currentAccount = useMemo(() => getAccount(), [getAccount]);
 
@@ -72,8 +88,8 @@ export const RoomMessagesComponent: React.FC<Props> = ({
   useEffect(() => {
     if (!room) return;
     setMessages([]);
-    setYPivot(0);
-  }, [room?.id, setMessages, setYPivot]);
+    applyYPivot(0);
+  }, [room?.id, setMessages, applyYPivot]);
 
   // Set up message event listeners
   useEffect(() => {
@@ -151,19 +167,12 @@ export const RoomMessagesComponent: React.FC<Props> = ({
   const maxMessagesRef = useRef<number>(maxMessages);
   maxMessagesRef.current = maxMessages;
 
-  // True while the enter animation of a new message is running
-  const isEnteringRef = useRef<boolean>(false);
-  // Cancels the in-flight move-up animation, if any, and returns how far
-  // (in px) it had already moved the bubbles
-  const cancelMoveUpRef = useRef<(() => number) | null>(null);
-  // Pivot reached by an enter animation interrupted by a new message, and the
-  // number of pending messages it was animating
-  const interruptedEnterRef = useRef<{ pivot: number; count: number } | null>(
-    null,
-  );
+  // Single source of truth for the pivot animation currently owning yPivot.
+  // An "enter" stays here after being cancelled by its effect cleanup, so the
+  // next run can resume from the pivot it had reached (see the enter effect).
+  const animationRef = useRef<PivotAnimation>(IDLE_ANIMATION);
 
-  // Animates yPivot linearly from `from` to `to` over a fixed duration.
-  // `cancel` stops the animation and returns the value it had reached.
+  // Animates yPivot linearly from `from` to `to` over a fixed duration
   const animateYPivot = useCallback(
     ({
       from,
@@ -176,30 +185,21 @@ export const RoomMessagesComponent: React.FC<Props> = ({
       duration?: number;
       onDone: () => void;
     }) => {
-      let current = from;
       let elapsed = 0;
-      setYPivot(from);
+      applyYPivot(from);
 
-      const removeTask = addTask({
+      return addTask({
         type: TickerQueue.DURATION,
         duration,
         onFunc: (delta) => {
           elapsed += delta;
           const progress = Math.min(1, elapsed / duration);
-          current = from + (to - from) * progress;
-          setYPivot(current);
+          applyYPivot(from + (to - from) * progress);
         },
         onDone,
       });
-
-      return {
-        cancel: () => {
-          removeTask();
-          return current;
-        },
-      };
     },
-    [addTask, setYPivot],
+    [addTask, applyYPivot],
   );
 
   const hasMessages = messages.some(Boolean);
@@ -218,82 +218,79 @@ export const RoomMessagesComponent: React.FC<Props> = ({
       repeats: Number.MAX_SAFE_INTEGER,
       onFunc: () => {
         // Skip this step if another animation is still running
-        if (isEnteringRef.current || cancelMoveUpRef.current) return;
+        if (animationRef.current.kind !== "idle") return;
 
-        const moveUp = animateYPivot({
+        const cancel = animateYPivot({
           from: 0,
           to: BUBBLE_MESSAGE_HEIGHT,
           onDone: () => {
-            cancelMoveUpRef.current = null;
-            setYPivot(0);
+            animationRef.current = IDLE_ANIMATION;
+            applyYPivot(0);
             setMessages(($messages) =>
               [null, ...$messages].slice(0, maxMessagesRef.current),
             );
           },
         });
-        cancelMoveUpRef.current = () => {
-          cancelMoveUpRef.current = null;
-          return moveUp.cancel();
-        };
+        animationRef.current = { kind: "moveUp", cancel };
       },
     });
 
     return () => {
       removeRepeatTask();
-      if (cancelMoveUpRef.current) {
-        cancelMoveUpRef.current();
-        setYPivot(0);
+      const animation = animationRef.current;
+      if (animation.kind === "moveUp") {
+        animation.cancel();
+        animationRef.current = IDLE_ANIMATION;
+        applyYPivot(0);
       }
     };
-  }, [hasMessages, addTask, animateYPivot, setMessages, setYPivot]);
+  }, [hasMessages, addTask, animateYPivot, applyYPivot, setMessages]);
 
   // Enter animation: runs whenever a new (not yet visible) message arrives
   useEffect(() => {
     if (!pendingMessagesCount) {
-      interruptedEnterRef.current = null;
+      // Drop an enter interrupted for good (e.g. the room was reset)
+      if (animationRef.current.kind === "enter")
+        animationRef.current = IDLE_ANIMATION;
       return;
     }
 
-    // The new message already pushes the bubbles up one slot, so an in-flight
-    // move-up is dropped and the enter animation continues from where it was,
-    // avoiding a jump of the pivot
-    const movedUpOffset = cancelMoveUpRef.current?.() ?? 0;
+    // Whatever was running (a move-up or an interrupted enter), continue from
+    // the pivot it had reached, shifted down by one slot for each message
+    // added since then, so the bubbles never jump. With no new messages (e.g.
+    // StrictMode re-running the effect) it simply resumes from where it was.
+    const previous = animationRef.current;
+    if (previous.kind !== "idle") previous.cancel();
+    const previousPendingCount =
+      previous.kind === "enter" ? previous.pendingCount : 0;
+    const from =
+      yPivotRef.current -
+      BUBBLE_MESSAGE_HEIGHT * (pendingMessagesCount - previousPendingCount);
 
-    // Same for an interrupted enter animation: resume from the pivot it had
-    // reached, shifted down by one slot for each message added since then.
-    // With no new messages (e.g. StrictMode re-running the effect) it simply
-    // resumes from where it was.
-    const interrupted = interruptedEnterRef.current;
-    interruptedEnterRef.current = null;
-    const from = interrupted
-      ? interrupted.pivot -
-        BUBBLE_MESSAGE_HEIGHT * (pendingMessagesCount - interrupted.count)
-      : -BUBBLE_MESSAGE_HEIGHT + movedUpOffset;
-
-    let isDone = false;
-    isEnteringRef.current = true;
-    const enter = animateYPivot({
-      from,
-      to: 0,
-      onDone: () => {
-        isDone = true;
-        isEnteringRef.current = false;
-        setYPivot(0);
-        setMessages(($messages) =>
-          $messages.map((message) =>
-            message ? { ...message, visible: true } : message,
-          ),
-        );
-      },
-    });
+    const enter: PivotAnimation = {
+      kind: "enter",
+      pendingCount: pendingMessagesCount,
+      cancel: animateYPivot({
+        from,
+        to: 0,
+        onDone: () => {
+          animationRef.current = IDLE_ANIMATION;
+          applyYPivot(0);
+          setMessages(($messages) =>
+            $messages.map((message) =>
+              message ? { ...message, visible: true } : message,
+            ),
+          );
+        },
+      }),
+    };
+    animationRef.current = enter;
 
     return () => {
-      isEnteringRef.current = false;
-      const pivot = enter.cancel();
-      if (!isDone)
-        interruptedEnterRef.current = { pivot, count: pendingMessagesCount };
+      // Stop the tasks but keep the entry: the next run resumes from it
+      if (animationRef.current === enter) enter.cancel();
     };
-  }, [pendingMessagesCount, animateYPivot, setMessages, setYPivot]);
+  }, [pendingMessagesCount, animateYPivot, applyYPivot, setMessages]);
 
   const renderMessages = useMemo(
     () =>
