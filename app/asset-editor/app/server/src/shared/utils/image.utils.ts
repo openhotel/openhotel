@@ -1,9 +1,21 @@
 import { Image } from "imagescript";
 import { blobToBase64 } from "shared/utils/base64.utils.ts";
 
+// Spreading a large array into String.fromCharCode exceeds the engine's
+// argument limit (~129k), so the bytes are converted in fixed-size chunks.
+const CHUNK_SIZE = 0x8000;
+
+const uint8ArrayToBase64 = (bytes: Uint8Array): string => {
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += CHUNK_SIZE) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + CHUNK_SIZE));
+  }
+  return btoa(binary);
+};
+
 export const getBase64Image = async (image: Image): Promise<string> => {
   const base64Image = await image.encodePNG({ compression: 0 });
-  const base64String = btoa(String.fromCharCode(...base64Image));
+  const base64String = uint8ArrayToBase64(base64Image);
   return `data:image/png;base64,${base64String}`;
 };
 
