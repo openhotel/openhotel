@@ -1,4 +1,10 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   ContainerComponent,
   ContainerProps,
@@ -142,60 +148,99 @@ export const RoomMessagesComponent: React.FC<Props> = ({
     };
   }, [on, getSize]);
 
-  useEffect(() => {
-    if (!messages.filter(Boolean).length) return;
+  const maxMessagesRef = useRef<number>(maxMessages);
+  maxMessagesRef.current = maxMessages;
 
-    let removeTransitionTask;
-    const removeDelayTask = addTask({
-      type: TickerQueue.DELAY,
-      delay: CHAT_BUBBLE_MESSAGE_INTERVAL,
-      onDone: () => {
-        removeTransitionTask = addTask({
+  // True while the enter animation of a new message is running
+  const isEnteringRef = useRef<boolean>(false);
+  // Cancels the in-flight move-up animation, if any, and returns how far
+  // (in px) it had already moved the bubbles
+  const cancelMoveUpRef = useRef<(() => number) | null>(null);
+
+  const hasMessages = messages.some(Boolean);
+  const pendingMessagesCount = messages.filter(
+    (message) => message && !message.visible,
+  ).length;
+
+  // Periodic move-up: a fixed interval that keeps running while there are
+  // messages on screen, instead of restarting on every `messages` change
+  useEffect(() => {
+    if (!hasMessages) return;
+
+    const removeRepeatTask = addTask({
+      type: TickerQueue.REPEAT,
+      repeatEvery: CHAT_BUBBLE_MESSAGE_INTERVAL,
+      repeats: Number.MAX_SAFE_INTEGER,
+      onFunc: () => {
+        // Skip this step if another animation is still running
+        if (isEnteringRef.current || cancelMoveUpRef.current) return;
+
+        let offset = 0;
+        const removeTransitionTask = addTask({
           type: TickerQueue.DURATION,
           duration: 500,
           onFunc: (delta) => {
-            setYPivot((y) =>
-              y >= BUBBLE_MESSAGE_HEIGHT
-                ? BUBBLE_MESSAGE_HEIGHT
-                : y + delta / 10,
-            );
+            offset = Math.min(BUBBLE_MESSAGE_HEIGHT, offset + delta / 10);
+            setYPivot(offset);
           },
           onDone: () => {
+            cancelMoveUpRef.current = null;
             setYPivot(0);
-            setMessages(($messages) => {
-              return [null, ...$messages].slice(0, maxMessages);
-            });
+            setMessages(($messages) =>
+              [null, ...$messages].slice(0, maxMessagesRef.current),
+            );
           },
         });
+        cancelMoveUpRef.current = () => {
+          removeTransitionTask();
+          cancelMoveUpRef.current = null;
+          return offset;
+        };
       },
     });
 
-    let removeInitialTransitionTask;
-    if (messages.some((message) => message && !message.visible)) {
-      setYPivot(-BUBBLE_MESSAGE_HEIGHT);
-      removeInitialTransitionTask = addTask({
-        type: TickerQueue.DURATION,
-        duration: 500,
-        onFunc: (delta) => {
-          setYPivot((y) => (y >= 0 ? 0 : y + delta / 10));
-        },
-        onDone: () => {
-          setYPivot(0);
-          setMessages(($messages) =>
-            $messages.map((message) =>
-              message ? { ...message, visible: true } : message,
-            ),
-          );
-        },
-      });
-    }
+    return () => {
+      removeRepeatTask();
+      if (cancelMoveUpRef.current) {
+        cancelMoveUpRef.current();
+        setYPivot(0);
+      }
+    };
+  }, [hasMessages, addTask, setMessages, setYPivot]);
+
+  // Enter animation: runs whenever a new (not yet visible) message arrives
+  useEffect(() => {
+    if (!pendingMessagesCount) return;
+
+    // The new message already pushes the bubbles up one slot, so an in-flight
+    // move-up is dropped and the enter animation continues from where it was,
+    // avoiding a jump of the pivot
+    const movedUpOffset = cancelMoveUpRef.current?.() ?? 0;
+
+    isEnteringRef.current = true;
+    setYPivot(-BUBBLE_MESSAGE_HEIGHT + movedUpOffset);
+    const removeInitialTransitionTask = addTask({
+      type: TickerQueue.DURATION,
+      duration: 500,
+      onFunc: (delta) => {
+        setYPivot((y) => (y >= 0 ? 0 : y + delta / 10));
+      },
+      onDone: () => {
+        isEnteringRef.current = false;
+        setYPivot(0);
+        setMessages(($messages) =>
+          $messages.map((message) =>
+            message ? { ...message, visible: true } : message,
+          ),
+        );
+      },
+    });
 
     return () => {
-      removeDelayTask();
-      removeTransitionTask?.();
-      removeInitialTransitionTask?.();
+      isEnteringRef.current = false;
+      removeInitialTransitionTask();
     };
-  }, [messages, setMessages, maxMessages, addTask, setYPivot]);
+  }, [pendingMessagesCount, addTask, setMessages, setYPivot]);
 
   const renderMessages = useMemo(
     () =>
