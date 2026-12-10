@@ -42,11 +42,15 @@ export const RoomCharacterComponent: React.FC<Props> = ({
   const [$zIndex, $setZIndex] = useState<number>(null);
 
   useEffect(() => {
-    if (!user?.targetPosition) return;
+    // No step to animate: a previous step interrupted by the cleanup
+    const stopWalking = () => setBodyAction(CharacterBodyAction.IDLE);
+
+    if (!user?.targetPosition) return stopWalking();
 
     const direction = getDirection(user.position, user.targetPosition);
-    if (direction === Direction.NONE) return;
-    if (isPosition3dEqual(user.position, user.targetPosition)) return;
+    if (direction === Direction.NONE) return stopWalking();
+    if (isPosition3dEqual(user.position, user.targetPosition))
+      return stopWalking();
 
     let getPosFunc = (pos: Point): Point => pos;
 
