@@ -24,10 +24,14 @@ export const ticker = (): TickerMutable => {
 
   const pause = () => {
     clearTimeout($loopId);
+    $loopId = undefined;
     $loopRunning = false;
   };
 
   const start = () => {
+    // Starting twice would run two loops at the same time
+    if ($loopRunning) return;
+
     $lastTick = performance.now();
     $loopRunning = true;
     loop();
@@ -49,6 +53,9 @@ export const ticker = (): TickerMutable => {
     $tickCount++;
 
     if (!$loopRunning) return;
+    // If onTick restarted the ticker (pause + start), a timeout is already
+    // pending: keep only one so a single loop is running
+    clearTimeout($loopId);
     $loopId = $intervalTicks
       ? setTimeout(loop, $intervalTicks)
       : setTimeout(loop);

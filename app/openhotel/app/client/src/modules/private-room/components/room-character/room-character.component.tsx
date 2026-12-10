@@ -42,11 +42,15 @@ export const RoomCharacterComponent: React.FC<Props> = ({
   const [$zIndex, $setZIndex] = useState<number>(null);
 
   useEffect(() => {
-    if (!user?.targetPosition) return;
+    // No step to animate: a previous step interrupted by the cleanup
+    const stopWalking = () => setBodyAction(CharacterBodyAction.IDLE);
+
+    if (!user?.targetPosition) return stopWalking();
 
     const direction = getDirection(user.position, user.targetPosition);
-    if (direction === Direction.NONE) return;
-    if (isPosition3dEqual(user.position, user.targetPosition)) return;
+    if (direction === Direction.NONE) return stopWalking();
+    if (isPosition3dEqual(user.position, user.targetPosition))
+      return stopWalking();
 
     let getPosFunc = (pos: Point): Point => pos;
 
@@ -85,6 +89,37 @@ export const RoomCharacterComponent: React.FC<Props> = ({
 
     if (targetZIndex === currentZIndex)
       $setZIndex(currentZIndex + SAFE_TILE_ZINDEX_MULTI);
+
+    let isDone = false;
+    const onStepDone = () => {
+      if (isDone) return;
+      isDone = true;
+
+      $setPosition(null);
+      $setZIndex(null);
+      setBodyAction(CharacterBodyAction.IDLE);
+      setUserPosition(user.accountId, user.targetPosition);
+    };
+
+    // The tasks ticker is paused while the tab is hidden, so without this the
+    // step would resume from where it stopped instead of where it should be
+    let hiddenAt: number | null = document.hidden ? performance.now() : null;
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        hiddenAt = performance.now();
+        return;
+      }
+      if (hiddenAt === null) return;
+
+      const hiddenDuration = performance.now() - hiddenAt;
+      hiddenAt = null;
+
+      const remainingDuration = (TILE_WIDTH - repeatIndex) * repeatEvery;
+      if (hiddenDuration < remainingDuration) return;
+
+      removeTask();
+      onStepDone();
+    };
 
     const removeTask = addTask({
       type: TickerQueue.REPEAT,
@@ -126,14 +161,12 @@ export const RoomCharacterComponent: React.FC<Props> = ({
         });
         repeatIndex++;
       },
-      onDone: () => {
-        $setPosition(null);
-        $setZIndex(null);
-        setBodyAction(CharacterBodyAction.IDLE);
-        setUserPosition(user.accountId, user.targetPosition);
-      },
+      onDone: onStepDone,
     });
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
     return () => {
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       $setPosition(null);
       $setZIndex(null);
       removeTask();

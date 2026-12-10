@@ -23,16 +23,29 @@ export const TasksProvider: React.FunctionComponent<TasksProps> = ({
   }, []);
 
   useEffect(() => {
-    queueRef.current = queue({
-      onPause: tickerRef.current.pause,
-      onResume: tickerRef.current.start,
-    });
+    const $ticker = tickerRef.current;
 
-    tickerRef.current.onTick(({ delta }) => queueRef.current.tick(delta));
-
-    window.addEventListener("visibilitychange", () => {
-      document.hidden ? tickerRef.current.pause() : tickerRef.current.start();
+    const $queue = queue({
+      onPause: $ticker.pause,
+      // The ticker stays paused while the tab is hidden,
+      // it will be started again when the tab is visible
+      onResume: () => !document.hidden && $ticker.start(),
     });
+    queueRef.current = $queue;
+
+    $ticker.onTick(({ delta }) => $queue.tick(delta));
+
+    const onVisibilityChange = () => {
+      if (document.hidden) return $ticker.pause();
+      // Without tasks the ticker would loop for nothing
+      if ($queue.isActive()) $ticker.start();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      $ticker.pause();
+    };
   }, []);
 
   return (

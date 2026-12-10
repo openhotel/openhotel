@@ -158,5 +158,6 @@ export const queue = (queueProps: QueueProps = {}): QueueMutable => {
     remove,
 
     tick,
+    isActive: () => isActive,
   };
 };
