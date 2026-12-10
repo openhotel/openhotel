@@ -6,18 +6,13 @@ import {
   useEvents,
   useWindow,
 } from "@openhotel/pixi-components";
-import { useAccount, useProxy, useRoom, useTasks } from "shared/hooks";
+import { useAccount, useBubbleScroll, useProxy, useRoom } from "shared/hooks";
 import { Event } from "shared/enums";
 import { PrivateRoom, RoomMessage } from "shared/types";
 import { getPositionFromIsometricPosition } from "shared/utils";
 import { BubbleMessageComponent } from "shared/components";
-import {
-  BUBBLE_MESSAGE_HEIGHT,
-  CHAT_BUBBLE_MESSAGE_INTERVAL,
-  MIN_SAFE_MESSAGES,
-} from "shared/consts";
+import { BUBBLE_MESSAGE_HEIGHT, MIN_SAFE_MESSAGES } from "shared/consts";
 import { ulid } from "ulidx";
-import { TickerQueue } from "@shared/modules/old/queue/ticker-queue.enum.ts";
 import { Size2d } from "@shared/types/size.types.ts";
 
 type Props = {} & ContainerProps;
@@ -30,12 +25,15 @@ export const RoomMessagesComponent: React.FC<Props> = ({
   const { on: onProxy } = useProxy();
   const { getAccount } = useAccount();
   const { room, getUser } = useRoom<PrivateRoom>();
-  const { add: addTask } = useTasks();
 
   const [maxMessages, setMaxMessages] = useState<number>(MIN_SAFE_MESSAGES);
   const [messages, setMessages] = useState<RoomMessage[]>([]);
 
-  const [yPivot, setYPivot] = useState<number>(0);
+  const { yPivot, resetYPivot, pushMessage } = useBubbleScroll({
+    messages,
+    setMessages,
+    maxMessages,
+  });
 
   const currentAccount = useMemo(() => getAccount(), [getAccount]);
 
@@ -57,17 +55,17 @@ export const RoomMessagesComponent: React.FC<Props> = ({
         visible: false,
       } as RoomMessage;
 
-      setMessages(($messages) => [message, ...$messages]);
+      pushMessage(message);
     },
-    [setMessages, getUser, currentAccount, maxMessages],
+    [pushMessage, getUser, currentAccount],
   );
 
   // Reset messages when room changes
   useEffect(() => {
     if (!room) return;
     setMessages([]);
-    setYPivot(0);
-  }, [room?.id, setMessages, setYPivot]);
+    resetYPivot();
+  }, [room?.id, setMessages, resetYPivot]);
 
   // Set up message event listeners
   useEffect(() => {
@@ -142,61 +140,6 @@ export const RoomMessagesComponent: React.FC<Props> = ({
     };
   }, [on, getSize]);
 
-  useEffect(() => {
-    if (!messages.filter(Boolean).length) return;
-
-    let removeTransitionTask;
-    const removeDelayTask = addTask({
-      type: TickerQueue.DELAY,
-      delay: CHAT_BUBBLE_MESSAGE_INTERVAL,
-      onDone: () => {
-        removeTransitionTask = addTask({
-          type: TickerQueue.DURATION,
-          duration: 500,
-          onFunc: (delta) => {
-            setYPivot((y) =>
-              y >= BUBBLE_MESSAGE_HEIGHT
-                ? BUBBLE_MESSAGE_HEIGHT
-                : y + delta / 10,
-            );
-          },
-          onDone: () => {
-            setYPivot(0);
-            setMessages(($messages) => {
-              return [null, ...$messages].slice(0, maxMessages);
-            });
-          },
-        });
-      },
-    });
-
-    let removeInitialTransitionTask;
-    if (messages.some((message) => message && !message.visible)) {
-      setYPivot(-BUBBLE_MESSAGE_HEIGHT);
-      removeInitialTransitionTask = addTask({
-        type: TickerQueue.DURATION,
-        duration: 500,
-        onFunc: (delta) => {
-          setYPivot((y) => (y >= 0 ? 0 : y + delta / 10));
-        },
-        onDone: () => {
-          setYPivot(0);
-          setMessages(($messages) =>
-            $messages.map((message) =>
-              message ? { ...message, visible: true } : message,
-            ),
-          );
-        },
-      });
-    }
-
-    return () => {
-      removeDelayTask();
-      removeTransitionTask?.();
-      removeInitialTransitionTask?.();
-    };
-  }, [messages, setMessages, maxMessages, addTask, setYPivot]);
-
   const renderMessages = useMemo(
     () =>
       messages.map((messageData, index) => {
@@ -228,21 +171,18 @@ export const RoomMessagesComponent: React.FC<Props> = ({
           />
         );
       }),
-    [messages],
+    [messages, maxMessages],
   );
 
-  return useMemo(
-    () => (
-      <ContainerComponent
-        {...containerProps}
-        pivot={{
-          ...containerProps?.pivot,
-          y: (containerProps?.pivot?.y ?? 0) + yPivot,
-        }}
-      >
-        {renderMessages}
-      </ContainerComponent>
-    ),
-    [renderMessages, containerProps],
+  return (
+    <ContainerComponent
+      {...containerProps}
+      pivot={{
+        ...containerProps?.pivot,
+        y: (containerProps?.pivot?.y ?? 0) + yPivot,
+      }}
+    >
+      {renderMessages}
+    </ContainerComponent>
   );
 };
