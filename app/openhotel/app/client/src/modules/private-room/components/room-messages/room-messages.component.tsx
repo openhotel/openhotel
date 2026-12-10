@@ -1,10 +1,4 @@
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ContainerComponent,
   ContainerProps,
@@ -35,12 +29,7 @@ export const RoomMessagesComponent: React.FC<Props> = ({
   const [maxMessages, setMaxMessages] = useState<number>(MIN_SAFE_MESSAGES);
   const [messages, setMessages] = useState<RoomMessage[]>([]);
 
-  // Read by addMessage without recreating it (and the proxy listeners) on
-  // every resize
-  const maxMessagesRef = useRef<number>(maxMessages);
-  maxMessagesRef.current = maxMessages;
-
-  const { yPivot, resetYPivot } = useBubbleScroll({
+  const { yPivot, resetYPivot, pushMessage } = useBubbleScroll({
     messages,
     setMessages,
     maxMessages,
@@ -66,14 +55,9 @@ export const RoomMessagesComponent: React.FC<Props> = ({
         visible: false,
       } as RoomMessage;
 
-      // Cap the list so it can't grow forever when messages arrive faster than
-      // the move-up can run. The extra slot keeps the bubble that is leaving
-      // the top rendered while the enter animation slides it out.
-      setMessages(($messages) =>
-        [message, ...$messages].slice(0, maxMessagesRef.current + 1),
-      );
+      pushMessage(message);
     },
-    [setMessages, getUser, currentAccount],
+    [pushMessage, getUser, currentAccount],
   );
 
   // Reset messages when room changes

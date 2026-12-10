@@ -3,6 +3,7 @@ import {
   SetStateAction,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
@@ -33,6 +34,8 @@ type BubbleScroll = {
   yPivot: number;
   // Puts the bubbles back in their resting position (e.g. on room change)
   resetYPivot: () => void;
+  // Adds a new message at the bottom, keeping the list within maxMessages
+  pushMessage: (message: RoomMessage) => void;
 };
 
 /**
@@ -62,7 +65,20 @@ export const useBubbleScroll = ({
   const resetYPivot = useCallback(() => applyYPivot(0), [applyYPivot]);
 
   const maxMessagesRef = useRef<number>(maxMessages);
-  maxMessagesRef.current = maxMessages;
+  useLayoutEffect(() => {
+    maxMessagesRef.current = maxMessages;
+  }, [maxMessages]);
+
+  // Caps the list so it can't grow forever when messages arrive faster than
+  // the move-up can run. The extra slot keeps the bubble that is leaving the
+  // top rendered while the enter animation slides it out.
+  const pushMessage = useCallback(
+    (message: RoomMessage) =>
+      setMessages(($messages) =>
+        [message, ...$messages].slice(0, maxMessagesRef.current + 1),
+      ),
+    [setMessages],
+  );
 
   // Single source of truth for the pivot animation currently owning yPivot.
   // An "enter" stays here after being cancelled by its effect cleanup, so the
@@ -189,5 +205,5 @@ export const useBubbleScroll = ({
     };
   }, [pendingMessagesCount, animateYPivot, applyYPivot, setMessages]);
 
-  return { yPivot, resetYPivot };
+  return { yPivot, resetYPivot, pushMessage };
 };
