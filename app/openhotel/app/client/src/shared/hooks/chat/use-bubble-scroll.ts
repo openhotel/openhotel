@@ -10,6 +10,7 @@ import { useTasks } from "shared/hooks/tasks";
 import { RoomMessage } from "shared/types";
 import {
   BUBBLE_MESSAGE_HEIGHT,
+  CHAT_BUBBLE_ANIMATION_DURATION,
   CHAT_BUBBLE_MESSAGE_INTERVAL,
 } from "shared/consts";
 import { TickerQueue } from "@shared/modules/old/queue/ticker-queue.enum.ts";
@@ -73,7 +74,7 @@ export const useBubbleScroll = ({
     ({
       from,
       to,
-      duration = 500,
+      duration = CHAT_BUBBLE_ANIMATION_DURATION,
       onDone,
     }: {
       from: number;
