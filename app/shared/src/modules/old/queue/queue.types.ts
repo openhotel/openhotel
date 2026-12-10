@@ -43,4 +43,5 @@ export type QueueMutable = {
   remove: (id: number) => void;
 
   tick: (delta: number) => void;
+  isActive: () => boolean;
 };
