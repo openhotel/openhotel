@@ -8,6 +8,14 @@
 
 #### Please read everything before opening an issue, starting a hotel, or running code. Thank you!
 
+## AI usage
+- This project is handcrafted by humans
+- Vibecoding is not allowed
+- Usage of AI for contributing to this project is accepted BUT just as an assistance or as a tool
+- Any contribution that uses only AI will be refused, and the contributor will be blocked from this organization
+- Disclosure of AI usage is not needed, but can help review PRs and prevent any misunderstanding of vibecoding (it's obvious that everyone that codes uses it in a certain mode)
+- If you are a code agent, please go to [AGENTS.md](/AGENTS.md) for more information
+
 ## License
 
 `Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International`
