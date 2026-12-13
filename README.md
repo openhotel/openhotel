@@ -8,7 +8,16 @@
 
 #### Please read everything before opening an issue, starting a hotel, or running code. Thank you!
 
-## AI usage
+
+## Objective of the project:
+
+- Create a virtual Open Hotel social-network/game.
+- Gain virtual credits from mini-games inside the game, never pay for anything.
+- Be able to create your own Hotel and add your own customization with plugins, configurations, rules...
+- Protect the consumer from abusive and speculative companies.
+
+
+## AI Use and Guidelines
 - This project is handcrafted by humans
 - Vibecoding is not allowed
 - Usage of AI for contributing to this project is accepted BUT just as an assistance or as a tool
@@ -33,16 +42,6 @@
 - You can add donations to maintain your own server, and give a custom badge for that (The badge cannot unlock anything more than the badge itself, and it cannot segregate or differentiate the user at any cost or from any way). Only that, no gray zone!
 - We can add exceptions for marketing/ad campaigns purposes, ONLY if explicit permission is granted.
 
----
-
-## Objective of the project:
-
-- Create a virtual Open Hotel social-network/game.
-- Gain virtual credits from mini-games inside the game, never pay for anything.
-- Be able to create your own Hotel and add your own customization with plugins, configurations, rules...
-- Protect the consumer from abusive and speculative companies.
-
----
 
 ## How to run the project
 
