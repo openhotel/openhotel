@@ -7,6 +7,7 @@ import { HOTEL_SETUP_SCHEMA } from "shared/consts/setup.consts.ts";
 import { useTranslation } from "react-i18next";
 import { InputComponent } from "shared/components/forms/input.component.tsx";
 import { SETUP_DEBUG } from "shared/consts/development.consts.ts";
+
 export const HotelStepComponent: React.FC<SetupStepProps<HotelStepForm>> = ({
   onSubmit,
   defaultValues,

@@ -17,6 +17,7 @@ export const NavBarComponent: React.FC<Props> = ({
     <>
       {items?.map((item) => (
         <ButtonComponent
+          key={item.key}
           accent={item.key === selectedItem}
           disabled={item.disabled}
           onClick={() => onClickItem?.(item)}

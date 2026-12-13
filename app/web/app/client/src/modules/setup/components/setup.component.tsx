@@ -97,7 +97,7 @@ export const SetupComponent: React.FC = () => {
       <div className="border bg-(--box) setup-grip">
         <Routes>
           {leafSteps.map(
-            ({ step: { key, render: StepRender }, path }, index) => (
+            ({ step: { key, render: StepRender }, path }) => (
               <Route
                 key={path}
                 index={!path}

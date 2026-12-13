@@ -24,11 +24,6 @@ export const HomeComponent: React.FC = () => {
               key: "news",
               label: "News",
             },
-            {
-              key: "news",
-              label: "News",
-              disabled: true,
-            },
           ]}
           selectedItem="home"
         />
