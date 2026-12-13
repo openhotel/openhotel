@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import {
   SetupStepProps,
   ManagedAdminStepForm,
@@ -15,12 +15,15 @@ export const ManagedAdminStepComponent: React.FC<
 > = ({ onSubmit, defaultValues, onChange, onBack }) => {
   const { t } = useTranslation();
 
-  const { handleSubmit } = useAppForm<ManagedAdminStepForm>({
+  const { handleSubmit, getValues } = useAppForm<ManagedAdminStepForm>({
     resolver: SETUP_DEBUG ? undefined : zodResolver(MANAGED_ADMIN_SETUP_SCHEMA),
     mode: "all",
     defaultValues,
     onChange,
   });
+
+
+  const { accountId } = useMemo(() => getValues(), [getValues])
 
   return (
     <form
@@ -33,7 +36,7 @@ export const ManagedAdminStepComponent: React.FC<
         <div className="flex flex-col divide-y divide-dotted divide-(--line) max-w-100">
           <div className="flex justify-between">
             <label>{t("setup.steps.managed_admin.account_id")}</label>
-            <label className="font-bold">01M87KEN1PGC42F4JFYN5AQK1V</label>
+            <label className="font-bold">{accountId}</label>
           </div>
           <div className="flex justify-between">
             <label>{t("setup.steps.managed_admin.signed_as")}</label>
