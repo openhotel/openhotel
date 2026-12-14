@@ -2,6 +2,7 @@
   "setup": {
     "steps": {
       "label": "Steps",
+      "description": "Everything can be changed later in Manage hotel, except the mode.",
       "welcome": {
         "label": "Welcome",
         "title": "OpenHotel Setup Wizard!",
@@ -53,6 +54,18 @@
           "error": "Select one mode!"
         }
       },
+      "managed": {
+        "label": "Managed config"
+      },
+      "managed_network": {
+        "label": "Network"
+      },
+      "managed_license": {
+        "label": "License"
+      },
+      "managed_admin": {
+        "label": "Admin"
+      },
       "registration": {
         "label": "Registration",
         "title": "Registration",
@@ -79,7 +92,7 @@
         "title": "Standalone config"
       },
       "admin": {
-        "label": "Hotel admin",
+        "label": "Admin",
         "username": {
           "title": "Admin username",
           "error": "Username needs to be between 3 and 16 characters, without spaces"
@@ -96,6 +109,12 @@
           "title": "Repeat password",
           "error": "Passwords don't match"
         }
+      },
+      "email": {
+        "label": "Email configuration"
+      },
+      "review": {
+        "label": "Review"
       }
     },
     "navigation": {

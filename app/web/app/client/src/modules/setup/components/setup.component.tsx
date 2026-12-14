@@ -96,32 +96,30 @@ export const SetupComponent: React.FC = () => {
       <MainCardComponent />
       <div className="border bg-(--box) setup-grip">
         <Routes>
-          {leafSteps.map(
-            ({ step: { key, render: StepRender }, path }) => (
-              <Route
-                key={path}
-                index={!path}
-                path={path || undefined}
-                element={
-                  StepRender ? (
-                    <StepRender
-                      setupData={setupData}
-                      onSubmit={(stepData) => onSubmitStep(key, stepData)}
-                      defaultValues={(setupData as any)[key] ?? {}}
-                      onBack={onBackStep}
-                      onChange={(data) => {
-                        setSetupData((setupData) => ({
-                          ...setupData,
-                          [key]: data,
-                        }));
-                        clearNextData();
-                      }}
-                    />
-                  ) : null
-                }
-              />
-            ),
-          )}
+          {leafSteps.map(({ step: { key, render: StepRender }, path }) => (
+            <Route
+              key={path}
+              index={!path}
+              path={path || undefined}
+              element={
+                StepRender ? (
+                  <StepRender
+                    setupData={setupData}
+                    onSubmit={(stepData) => onSubmitStep(key, stepData)}
+                    defaultValues={(setupData as any)[key] ?? {}}
+                    onBack={onBackStep}
+                    onChange={(data) => {
+                      setSetupData((setupData) => ({
+                        ...setupData,
+                        [key]: data,
+                      }));
+                      clearNextData();
+                    }}
+                  />
+                ) : null
+              }
+            />
+          ))}
           <Route path="*" element={<Navigate to={SETUP_PATH} replace />} />
         </Routes>
         <div className="p-card setup-grid-steps">
@@ -132,6 +130,7 @@ export const SetupComponent: React.FC = () => {
             index={stepIndex}
             onClickStep={goToStep}
           />
+          <div className="text-(--muted)">{t("setup.steps.description")}</div>
         </div>
       </div>
       <FooterComponent />
