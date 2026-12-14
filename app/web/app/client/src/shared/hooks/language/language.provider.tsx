@@ -18,8 +18,9 @@ export const LanguageProvider: React.FunctionComponent<ConfigProps> = ({
   }, []);
 
   const changeLanguage = useCallback(async (language: string) => {
-    localStorage.setItem("lang", language);
+    console.log(`${language} language`);
     await i18next.changeLanguage(language);
+    localStorage.setItem("lang", language);
   }, []);
 
   return (

@@ -8,9 +8,14 @@ export const initI18n = () =>
     .use(initReactI18next)
     .init({
       lng: localStorage.getItem("lang") ?? "en",
-      // fallbackLng: "en",
+      fallbackLng: import.meta.env.DEV ? null : "en",
       supportedLngs: ["en", "es"],
       preload: ["en", "es"],
+      detection: {
+        order: ["localStorage"],
+        caches: ["localStorage"],
+        lookupLocalStorage: "lang",
+      },
       backend: { loadPath: "/locales/{{lng}}.json" },
       react: { useSuspense: false },
     });

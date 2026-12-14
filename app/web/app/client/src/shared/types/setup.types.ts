@@ -8,6 +8,7 @@ import {
   MANAGED_LICENSE_SETUP_SCHEMA,
   MANAGED_NETWORK_SETUP_SCHEMA,
   MODE_SETUP_SCHEMA,
+  REGISTRATION_SETUP_SCHEMA,
   SETUP_STEPS,
   WELCOME_SETUP_SCHEMA,
 } from "shared/consts/setup.consts.ts";
@@ -53,6 +54,7 @@ export type SetupFormData = SetupData<typeof SETUP_STEPS>;
 
 export type WelcomeStepForm = z.infer<typeof WELCOME_SETUP_SCHEMA>;
 export type ModeStepForm = z.infer<typeof MODE_SETUP_SCHEMA>;
+export type RegistrationStepForm = z.infer<typeof REGISTRATION_SETUP_SCHEMA>;
 export type AdminStepForm = z.infer<typeof ADMIN_SETUP_SCHEMA>;
 export type EmailStepForm = z.infer<typeof EMAIL_SETUP_SCHEMA>;
 export type HotelStepForm = z.infer<typeof HOTEL_SETUP_SCHEMA>;

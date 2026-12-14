@@ -101,14 +101,17 @@ export const WELCOME_SETUP_SCHEMA = z.object({
     ),
 });
 
-export const REGISTRATION_SETUP_SCHEMA = z.object({
-  canRegister: z.boolean()
-});
-
 export const MODE_SETUP_SCHEMA = z.object({
   mode: z.enum(
     ["managed", "standalone", "network"],
     "setup.steps.mode.mode.error",
+  ),
+});
+
+export const REGISTRATION_SETUP_SCHEMA = z.object({
+  mode: z.enum(
+    ["public", "invitation", "disabled"],
+    "setup.steps.registration.mode.error",
   ),
 });
 

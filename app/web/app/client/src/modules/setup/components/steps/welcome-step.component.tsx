@@ -3,12 +3,12 @@ import { InputComponent } from "shared/components/forms/input.component.tsx";
 import { ButtonComponent } from "shared/components/forms/button.component.tsx";
 import { useAppForm } from "shared/hooks/use-app-form.tsx";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { WELCOME_SETUP_SCHEMA } from "shared/consts/setup.consts.ts";
 import { SetupStepProps, WelcomeStepForm } from "shared/types/setup.types.ts";
 import { useTranslation } from "react-i18next";
 import { SelectComponent } from "shared/components/forms/select.component.tsx";
 import { useLanguage } from "shared/hooks/language/use-language.tsx";
-import { SETUP_DEBUG } from "shared/consts/development.consts.ts";
+import { SETUP_DEBUG } from "shared/consts/development.consts";
+import { WELCOME_SETUP_SCHEMA } from "shared/consts/setup.consts";
 
 export const WelcomeStepComponent: React.FC<
   SetupStepProps<WelcomeStepForm>
