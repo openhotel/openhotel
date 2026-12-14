@@ -56,6 +56,15 @@ const ReviewStepComponent: React.ComponentType<SetupStepProps> = lazy(() =>
   ),
 );
 
+const RegistrationStepComponent: React.ComponentType<SetupStepProps> = lazy(
+  () =>
+    import("modules/setup/components/steps/registration-step.component.tsx").then(
+      (m) => ({
+        default: m.RegistrationStepComponent,
+      }),
+    ),
+);
+
 const ManagedNetworkStepComponent: React.ComponentType<SetupStepProps> = lazy(
   () =>
     import("modules/setup/components/steps/managed/managed-network-step.component.tsx").then(
@@ -90,6 +99,10 @@ export const WELCOME_SETUP_SCHEMA = z.object({
       /^[a-z0-9]{3}-[a-z0-9]{3}-[a-z0-9]{3}$/i,
       "setup.steps.welcome.code.error",
     ),
+});
+
+export const REGISTRATION_SETUP_SCHEMA = z.object({
+  canRegister: z.boolean()
 });
 
 export const MODE_SETUP_SCHEMA = z.object({
@@ -222,6 +235,11 @@ export const SETUP_STEPS = [
     label: "setup.steps.network.label",
     when: (data) => data.mode?.mode === "network",
     steps: NETWORK_SETUP_STEPS,
+  },
+  {
+    key: "registrations",
+    label: "setup.steps.registrations.label",
+    render: RegistrationStepComponent,
   },
   {
     key: "review",

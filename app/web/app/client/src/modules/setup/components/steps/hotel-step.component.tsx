@@ -34,7 +34,7 @@ export const HotelStepComponent: React.FC<SetupStepProps<HotelStepForm>> = ({
       <div className="flex gap-3 flex-col">
         <label className="title">{t("setup.steps.hotel.title")}</label>
         <InputComponent
-          title={t("setup.steps.email.hotel.title")}
+          title={t("setup.steps.hotel.name.title")}
           className="max-w-100"
           {...field("name")}
         />

@@ -16,6 +16,22 @@
           "hint": "Choose your hotel default language. Guests can pick their own from the available ones."
         }
       },
+      "hotel": {
+        "label": "Hotel information",
+        "title": "Hotel information",
+        "name": {
+          "title": "Hotel name"
+        },
+        "description": {
+          "title": "Short description (optional)"
+        },
+        "website": {
+          "title": "Main website (this site)"
+        },
+        "client": {
+          "title": "Client (game website)"
+        }
+      },
       "mode": {
         "label": "Choose a mode",
         "title": "Choose a mode",

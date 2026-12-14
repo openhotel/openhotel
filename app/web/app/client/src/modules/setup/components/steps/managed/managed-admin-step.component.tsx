@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import {
   SetupStepProps,
   ManagedAdminStepForm,
@@ -15,6 +15,8 @@ export const ManagedAdminStepComponent: React.FC<
 > = ({ onSubmit, defaultValues, onChange, onBack }) => {
   const { t } = useTranslation();
 
+  const [email] = useState<null | string>(null);
+
   const { handleSubmit, getValues } = useAppForm<ManagedAdminStepForm>({
     resolver: SETUP_DEBUG ? undefined : zodResolver(MANAGED_ADMIN_SETUP_SCHEMA),
     mode: "all",
@@ -22,8 +24,7 @@ export const ManagedAdminStepComponent: React.FC<
     onChange,
   });
 
-
-  const { accountId } = useMemo(() => getValues(), [getValues])
+  const { accountId } = useMemo(() => getValues(), [getValues]);
 
   return (
     <form
@@ -36,11 +37,11 @@ export const ManagedAdminStepComponent: React.FC<
         <div className="flex flex-col divide-y divide-dotted divide-(--line) max-w-100">
           <div className="flex justify-between">
             <label>{t("setup.steps.managed_admin.account_id")}</label>
-            <label className="font-bold">{accountId}</label>
+            <label className="font-bold">{accountId ?? "-"}</label>
           </div>
           <div className="flex justify-between">
             <label>{t("setup.steps.managed_admin.signed_as")}</label>
-            <label className="font-bold">example@example.com</label>
+            <label className="font-bold">{email ?? "-"}</label>
           </div>
           <div className="flex justify-between">
             <label>{t("setup.steps.managed_admin.role")}</label>
