@@ -240,8 +240,8 @@ export const SETUP_STEPS = [
     steps: NETWORK_SETUP_STEPS,
   },
   {
-    key: "registrations",
-    label: "setup.steps.registrations.label",
+    key: "registration",
+    label: "setup.steps.registration.label",
     render: RegistrationStepComponent,
   },
   {

@@ -26,11 +26,12 @@ export const RegistrationStepComponent: React.FC<
 
   return (
     <form
-      className="p-card flex gap-flex-col"
+      className="p-card flex gap-6 flex-col"
       onSubmit={handleSubmit(onSubmit)}
     >
       <div className="flex gap-3 flex-col">
         <label className="title">{t("setup.steps.registration.title")}</label>
+        <label>{t("setup.steps.registration.description")}</label>
         <RadioComponent
           {...mode}
           value="public"

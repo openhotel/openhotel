@@ -36,6 +36,7 @@
         "label": "Choose a mode",
         "title": "Choose a mode",
         "mode": {
+          "title": "Hotel mode",
           "managed": {
             "title": "Managed",
             "recommended": "Recommended",
@@ -48,6 +49,27 @@
           "network": {
             "title": "Network",
             "hint": "You run the network: accounts, hotels, licenses and news. Your first hotel is part of it."
+          },
+          "error": "Select one mode!"
+        }
+      },
+      "registration": {
+        "label": "Registration",
+        "title": "Registration",
+        "description": "Select what kind of registration you want for your hotel, this configuration can be changed later.",
+        "mode": {
+          "title": "Registration mode",
+          "public": {
+            "title": "Public",
+            "hint": "All guests are welcome!"
+          },
+          "invitation": {
+            "title": "Invitation",
+            "hint": "Guests need an invitation to join."
+          },
+          "disabled": {
+            "title": "Disabled",
+            "hint": "No guests allowed!"
           },
           "error": "Select one mode!"
         }
