@@ -161,19 +161,19 @@ export const MANAGED_ADMIN_SETUP_SCHEMA = z.object({
 
 export const MANAGED_SETUP_STEPS = [
   {
-    key: "managed-network",
+    key: "managed_network",
     label: "setup.steps.managed_network.label",
     render: ManagedNetworkStepComponent,
     schema: MANAGED_NETWORK_SETUP_SCHEMA,
   },
   {
-    key: "managed-license",
+    key: "managed_license",
     label: "setup.steps.managed_license.label",
     render: ManagedLicenseStepComponent,
     schema: MANAGED_LICENSE_SETUP_SCHEMA,
   },
   {
-    key: "managed-admin",
+    key: "managed_admin",
     label: "setup.steps.managed_admin.label",
     render: ManagedAdminStepComponent,
     schema: MANAGED_ADMIN_SETUP_SCHEMA,

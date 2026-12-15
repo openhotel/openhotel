@@ -18,7 +18,6 @@ export const ReviewStepComponent: React.FC<SetupStepProps> = ({
     [setupData],
   );
 
-  console.log(setupData);
   return (
     <form className="p-card flex gap-6 flex-col">
       <div className="flex gap-3 flex-col">
@@ -28,7 +27,10 @@ export const ReviewStepComponent: React.FC<SetupStepProps> = ({
           {setupKeys.map((setupKey) => {
             const data = setupData![setupKey] as Record<string, string>;
             return (
-              <div className="flex flex-col divide-y divide-dotted divide-(--line)">
+              <div
+                key={setupKey}
+                className="flex flex-col divide-y divide-dotted divide-(--line)"
+              >
                 <label className="font-bold mt-3 py-1">
                   {t(`setup.steps.${setupKey}.label`)}
                 </label>

@@ -40,7 +40,7 @@ export const ManagedAdminStepComponent: React.FC<
             <label className="font-bold">{accountId ?? "-"}</label>
           </div>
           <div className="flex justify-between">
-            <label>{t("setup.steps.managed_admin.signed_as")}</label>
+            <label>{t("setup.steps.managed_admin.account_email")}</label>
             <label className="font-bold">{email ?? "-"}</label>
           </div>
           <div className="flex justify-between">
@@ -54,7 +54,11 @@ export const ManagedAdminStepComponent: React.FC<
           <ButtonComponent type="button" accent className="max-w-100">
             {t("setup.steps.managed_admin.log_in")}
           </ButtonComponent>
-          <ButtonComponent type="button" className="max-w-100">
+          <ButtonComponent
+            type="button"
+            className="max-w-100"
+            disabled={!accountId}
+          >
             {t("setup.steps.managed_admin.logout")}
           </ButtonComponent>
         </div>

@@ -37,16 +37,25 @@ export const ManagedLicenseStepComponent: React.FC<
 
   const networkUrl = useMemo(
     () =>
-      new URL(setupData?.["managed-network"].network ?? OFFICIAL_NETWORK_URL),
+      new URL(setupData?.["managed_network"].network ?? OFFICIAL_NETWORK_URL),
     [setupData],
   );
 
+  const onClickGenerateLicense = useCallback(() => {
+    console.log("TODO");
+  }, []);
+
+  const onClickGenerateCode = useCallback(() => {
+    console.log("TODO");
+  }, []);
+
   const onClickVerify = useCallback(() => {
+    console.log("TODO");
     //TODO <
     setVerifiedStatus(getRandomNumber(0, 1) === 0 ? "not_valid" : "verified");
   }, [setVerifiedStatus]);
 
-  const code = `${getRandomString(4)}-${getRandomString(4)}`;
+  const code = useMemo(() => `${getRandomString(4)}-${getRandomString(4)}`, []);
 
   return (
     <form
@@ -66,12 +75,16 @@ export const ManagedLicenseStepComponent: React.FC<
             <label>{code}</label>
           </div>
           <div className="flex gap-3">
-            <ButtonComponent type="button" accent>
+            <ButtonComponent
+              type="button"
+              accent
+              onClick={onClickGenerateLicense}
+            >
               {t("setup.steps.managed_license.generate_license", {
                 url: networkUrl.host,
               })}
             </ButtonComponent>
-            <ButtonComponent type="button">
+            <ButtonComponent type="button" onClick={onClickGenerateCode}>
               {t("setup.steps.managed_license.generate_new_code")}
             </ButtonComponent>
           </div>
@@ -99,7 +112,7 @@ export const ManagedLicenseStepComponent: React.FC<
             accent={verifiedStatus === "verified"}
             error={verifiedStatus === "not_valid"}
           >
-            {t(`setup.steps.managed_license.${verifiedStatus}`)}
+            {t(`setup.steps.managed_license.status.${verifiedStatus}`)}
           </LabelComponent>
         </div>
       </div>

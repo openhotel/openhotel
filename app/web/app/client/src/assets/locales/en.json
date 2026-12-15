@@ -61,7 +61,7 @@
         "label": "Network",
         "title": "Network",
         "official": "official",
-        "other_networl": "other network",
+        "other_network": "Other network",
         "check": "Check network",
         "status": {
           "unchecked": "Unchecked",
@@ -79,12 +79,31 @@
       "managed_license": {
         "label": "License",
         "title": "License",
-        "description": "",
-        "hotel_code": "",
-        "generate_license": ""
+        "description": "Your hotel needs a licence from the network. Sign in on the network, create the license there and approve this hotel.",
+        "hotel_code": "Hotel code",
+        "generate_license": "Generate license",
+        "generate_new_code": "Generate new code",
+        "license": {
+          "title": "License",
+          "hint": "Do not share this license with anyone. If you think that someone had access to it, generate a new one."
+        },
+        "verify_license": "Verify license",
+        "status": {
+          "unverified": "Unverified",
+          "verified": "Verified",
+          "not_valid": "Not valid"
+        }
       },
       "managed_admin": {
-        "label": "Admin"
+        "label": "Admin",
+        "title": "Admin",
+        "description": "Sign in as an administrator and owner of this hotel.",
+        "account_id": "Account id",
+        "account_email": "Account email",
+        "role": "Hotel role",
+        "hotel_admin": "Admin",
+        "log_in": "Log in",
+        "logout": "Logout"
       },
       "registration": {
         "label": "Registration",

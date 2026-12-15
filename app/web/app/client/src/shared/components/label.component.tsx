@@ -10,7 +10,7 @@ export const LabelComponent: React.FC<
   return (
     <span
       className={[
-        `border border-(--border) px-2 text-sm font-bold uppercase tracking-wide`,
+        `border border-(--border) px-2 pt-1 text-sm font-bold uppercase tracking-wide`,
         accent
           ? "bg-(--accent) text-(--field)"
           : error
