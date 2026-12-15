@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import {
   SetupStepProps,
   ManagedAdminStepForm,
@@ -26,6 +26,14 @@ export const ManagedAdminStepComponent: React.FC<
 
   const { accountId } = useMemo(() => getValues(), [getValues]);
 
+  const onClickLogin = useCallback(() => {
+    console.log("onClickLogin");
+  }, []);
+
+  const onClickLogout = useCallback(() => {
+    console.log("onClickLogout");
+  }, []);
+
   return (
     <form
       className="p-card flex gap-6 flex-col"
@@ -51,13 +59,19 @@ export const ManagedAdminStepComponent: React.FC<
           </div>
         </div>
         <div className="flex gap-3">
-          <ButtonComponent type="button" accent className="max-w-100">
+          <ButtonComponent
+            type="button"
+            accent
+            className="max-w-100"
+            onClick={onClickLogin}
+          >
             {t("setup.steps.managed_admin.log_in")}
           </ButtonComponent>
           <ButtonComponent
             type="button"
             className="max-w-100"
             disabled={!accountId}
+            onClick={onClickLogout}
           >
             {t("setup.steps.managed_admin.logout")}
           </ButtonComponent>

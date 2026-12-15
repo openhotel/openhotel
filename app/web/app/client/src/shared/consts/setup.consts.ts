@@ -115,21 +115,20 @@ export const REGISTRATION_SETUP_SCHEMA = z.object({
   ),
 });
 
-export const ADMIN_SETUP_SCHEMA = z
-  .object({
-    username: z
-      .string()
-      .regex(USERNAME_REGEX, "setup.steps.admin.username.error"),
-    email: z.email("setup.steps.admin.email.error"),
-    password: z
-      .string()
-      .regex(PASSWORD_REGEX, "setup.steps.admin.password.error"),
-    repeat_password: z.string(),
-  })
-  .refine((data) => data.password === data.repeat_password, {
-    path: ["repeat_password"],
-    message: "setup.steps.admin.repeat_password.error",
-  });
+export const ADMIN_SETUP_SCHEMA = z.object({
+  username: z
+    .string()
+    .regex(USERNAME_REGEX, "setup.steps.admin.username.error"),
+  email: z.email("setup.steps.admin.email.error"),
+  password: z
+    .string()
+    .regex(PASSWORD_REGEX, "setup.steps.admin.password.error"),
+  // repeat_password: z.string(),
+});
+// .refine((data) => data.password === data.repeat_password, {
+//   path: ["repeat_password"],
+//   message: "setup.steps.admin.repeat_password.error",
+// });
 
 export const EMAIL_SETUP_SCHEMA = z.object({
   server: z.string(),

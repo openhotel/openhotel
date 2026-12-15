@@ -132,6 +132,7 @@
       },
       "admin": {
         "label": "Admin",
+        "title": "Admin",
         "username": {
           "title": "Admin username",
           "error": "Username needs to be between 3 and 16 characters, without spaces"
@@ -150,7 +151,29 @@
         }
       },
       "email": {
-        "label": "Email configuration"
+        "label": "Email configuration",
+        "title": "Email configuration",
+        "test_email": "Test email",
+        "send_test_email": "Send a test email",
+        "hint_test_email": "Verify if emails are arriving correctly. You can skip this check.",
+        "server": {
+          "title": "SMTP Server"
+        },
+        "port": {
+          "title": "Port"
+        },
+        "security": {
+          "title": "Security"
+        },
+        "user": {
+          "title": "SMTP user"
+        },
+        "password": {
+          "title": "SMTP password"
+        },
+        "from": {
+          "title": "Send from"
+        }
       },
       "review": {
         "label": "Review"

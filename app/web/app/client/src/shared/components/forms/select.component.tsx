@@ -28,7 +28,7 @@ export const SelectComponent: React.FC<Props> = ({
     >
       <select
         className={[
-          "w-full p-0.75 cursor-pointer",
+          "w-full p-1 h-[23px] cursor-pointer",
           "border border-(--border) bg-(--field) text-(--strong)",
           "shadow-[inset_1px_1px_0_rgba(0,0,0,0.25)]",
           "focus:outline-2 focus:outline-offset-1 focus:outline-(--accent)",

@@ -46,12 +46,6 @@ export const AdminStepComponent: React.FC<SetupStepProps<AdminStepForm>> = ({
           className="max-w-100"
           {...field("password")}
         />
-        <InputComponent
-          title={t("setup.steps.admin.repeat_password.title")}
-          type="password"
-          className="max-w-100"
-          {...field("repeat_password")}
-        />
       </div>
       <div className="mt-auto flex gap-3 justify-end">
         <ButtonComponent type="button" onClick={onBack}>

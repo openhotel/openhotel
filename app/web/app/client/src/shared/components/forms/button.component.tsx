@@ -15,7 +15,7 @@ export const ButtonComponent: React.FC<Props> = ({
   return (
     <button
       className={`
-        border border-(--border) font-bold px-4 py-1.5 cursor-pointer
+        border border-(--border) font-bold px-4 py-1 cursor-pointer
         shadow-[inset_1px_1px_0_rgba(255,255,255,0.25),inset_-1px_-1px_0_rgba(0,0,0,0.35)]
         hover:brightness-110
         active:shadow-[inset_1px_1px_0_rgba(0,0,0,0.35)]

@@ -41,9 +41,9 @@ export const EmailStepComponent: React.FC<SetupStepProps<EmailStepForm>> = ({
             {...field("port")}
           />
           <SelectComponent
-            title={t("setup.steps.email.port.title")}
+            title={t("setup.steps.email.security.title")}
             className="max-w-100 w-1/2"
-            {...field("port")}
+            {...field("security")}
           >
             <option>STARTTLS</option>
           </SelectComponent>
@@ -63,10 +63,17 @@ export const EmailStepComponent: React.FC<SetupStepProps<EmailStepForm>> = ({
           className="max-w-100"
           {...field("from")}
         />
-        <div className="flex gap-3 items-center">
+        <hr className="border-0 border-t border-dotted border-(--line)" />
+        <div className="flex gap-3">
+          <InputComponent
+            placeholder={t("setup.steps.email.test_email")}
+            className="max-w-100 w-1/2"
+          />
           <ButtonComponent type="button">
             {t("setup.steps.email.send_test_email")}
           </ButtonComponent>
+        </div>
+        <div className="flex flex-col gap-3">
           <label className="text-(--muted)">
             {t("setup.steps.email.hint_test_email")}
           </label>
