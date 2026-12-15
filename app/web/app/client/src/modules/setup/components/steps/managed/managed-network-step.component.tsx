@@ -87,7 +87,7 @@ export const ManagedNetworkStepComponent: React.FC<
             accent={checkStatus === "reachable"}
             error={checkStatus === "not_reachable"}
           >
-            {t(`setup.steps.managed_network.${checkStatus}`)}
+            {t(`setup.steps.managed_network.status.${checkStatus}`)}
           </LabelComponent>
         </div>
       </div>

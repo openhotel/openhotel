@@ -58,10 +58,30 @@
         "label": "Managed config"
       },
       "managed_network": {
-        "label": "Network"
+        "label": "Network",
+        "title": "Network",
+        "official": "official",
+        "other_networl": "other network",
+        "check": "Check network",
+        "status": {
+          "unchecked": "Unchecked",
+          "reachable": "Reachable",
+          "not_reachable": "Not reachable"
+        },
+        "network": {
+          "title": "Select a network"
+        },
+        "network_url": {
+          "title": "Network address",
+          "hint": "Where this server is going to reach. Hotels and guests connect there."
+        }
       },
       "managed_license": {
-        "label": "License"
+        "label": "License",
+        "title": "License",
+        "description": "",
+        "hotel_code": "",
+        "generate_license": ""
       },
       "managed_admin": {
         "label": "Admin"
