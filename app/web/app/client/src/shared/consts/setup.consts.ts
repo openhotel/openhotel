@@ -92,6 +92,15 @@ const ManagedAdminStepComponent: React.ComponentType<SetupStepProps> = lazy(
     ),
 );
 
+const NetworkConfigStepComponent: React.ComponentType<SetupStepProps> = lazy(
+  () =>
+    import("modules/setup/components/steps/network/network-config-step.component.tsx").then(
+      (m) => ({
+        default: m.NetworkConfigStepComponent,
+      }),
+    ),
+);
+
 export const WELCOME_SETUP_SCHEMA = z.object({
   code: z
     .string()
@@ -137,6 +146,10 @@ export const EMAIL_SETUP_SCHEMA = z.object({
   user: z.string(),
   password: z.string(),
   from: z.email(),
+});
+
+export const NETWORK_CONFIG_SETUP_SCHEMA = z.object({
+  name: z.string(),
 });
 
 export const HOTEL_SETUP_SCHEMA = z.object({
@@ -192,12 +205,36 @@ export const STANDALONE_SETUP_STEPS = [
     render: EmailStepComponent,
     schema: EMAIL_SETUP_SCHEMA,
   },
+  {
+    key: "registration",
+    label: "setup.steps.registration.label",
+    render: RegistrationStepComponent,
+  },
 ] as const satisfies readonly Step[];
 
 export const NETWORK_SETUP_STEPS = [
   {
-    key: "",
-    label: "",
+    key: "network_config",
+    label: "setup.steps.network_config.label",
+    render: NetworkConfigStepComponent,
+    schema: NETWORK_CONFIG_SETUP_SCHEMA,
+  },
+  {
+    key: "admin",
+    label: "setup.steps.admin.label",
+    render: AdminStepComponent,
+    schema: ADMIN_SETUP_SCHEMA,
+  },
+  {
+    key: "email",
+    label: "setup.steps.email.label",
+    render: EmailStepComponent,
+    schema: EMAIL_SETUP_SCHEMA,
+  },
+  {
+    key: "registration",
+    label: "setup.steps.registration.label",
+    render: RegistrationStepComponent,
   },
 ] as const satisfies readonly Step[];
 
@@ -237,11 +274,6 @@ export const SETUP_STEPS = [
     label: "setup.steps.network.label",
     when: (data) => data.mode?.mode === "network",
     steps: NETWORK_SETUP_STEPS,
-  },
-  {
-    key: "registration",
-    label: "setup.steps.registration.label",
-    render: RegistrationStepComponent,
   },
   {
     key: "review",

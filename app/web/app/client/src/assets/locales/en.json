@@ -105,6 +105,16 @@
         "log_in": "Log in",
         "logout": "Logout"
       },
+      "network": {
+        "label": "Network config"
+      },
+      "network_config": {
+        "title": "Network",
+        "label": "Network",
+        "name": {
+          "title": "Network name"
+        }
+      },
       "registration": {
         "label": "Registration",
         "title": "Registration",

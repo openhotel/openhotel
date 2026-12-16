@@ -8,6 +8,7 @@ import {
   MANAGED_LICENSE_SETUP_SCHEMA,
   MANAGED_NETWORK_SETUP_SCHEMA,
   MODE_SETUP_SCHEMA,
+  NETWORK_CONFIG_SETUP_SCHEMA,
   REGISTRATION_SETUP_SCHEMA,
   SETUP_STEPS,
   WELCOME_SETUP_SCHEMA,
@@ -65,3 +66,4 @@ export type ManagedLicenseStepForm = z.infer<
   typeof MANAGED_LICENSE_SETUP_SCHEMA
 >;
 export type ManagedAdminStepForm = z.infer<typeof MANAGED_ADMIN_SETUP_SCHEMA>;
+export type NetworkConfigStepForm = z.infer<typeof NETWORK_CONFIG_SETUP_SCHEMA>;
