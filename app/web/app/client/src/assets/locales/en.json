@@ -2,7 +2,7 @@
   "setup": {
     "steps": {
       "label": "Steps",
-      "description": "Everything can be changed later in Manage hotel, except the mode.",
+      "description": "Everything can be changed later, except the mode.",
       "welcome": {
         "label": "Welcome",
         "title": "OpenHotel Setup Wizard!",
