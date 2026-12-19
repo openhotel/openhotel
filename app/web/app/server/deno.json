@@ -1,6 +1,6 @@
 {
   "tasks": {
-    "start": "deno run -A --watch=./src,./deleteme-database --unstable-kv --unstable-cron mod.ts",
+    "start": "deno run -A --watch=./src --unstable-kv --unstable-cron --env-file=.env.local mod.ts",
     "start:nowatch": "deno run -A --unstable-kv --unstable-cron mod.ts",
 
     "compile": "deno compile -A --unstable-kv --unstable-cron --no-check",
@@ -17,15 +17,11 @@
     "test:watch": "(cd ./__tests__ && deno task test:watch) & deno task start --testMode"
   },
   "imports": {
-    "shared/": "./src/shared/",
     "system/": "./src/system/",
     "modules/": "./src/modules/",
 
     "@shared/": "../../../shared/src/",
-
-    "@std/path": "jsr:@std/path@1.1.6",
-    "@std/ulid": "jsr:@std/ulid@1",
-    "@std/dotenv": "jsr:@std/dotenv@0.225.8"
+    "@std/cli": "jsr:@std/cli@^1.0.32"
   },
   "nodeModulesDir": "auto"
 }
