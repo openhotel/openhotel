@@ -11,7 +11,9 @@
     "vite-tsconfig-paths": "4.3.2"
   },
   "dependencies": {
+    "@cap.js/widget": "0.1.63",
     "@hookform/resolvers": "7.0.8",
+    "@thumbmarkjs/thumbmarkjs": "^0.19.1",
     "@vitejs/plugin-react": "6.0.3",
     "dayjs": "1.11.21",
     "i18next": "^27.2.4",

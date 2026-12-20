@@ -1,6 +1,8 @@
 import { HttpStatusCode } from "@shared/enums/http-status-code.enums.ts";
 import { getResponse } from "@shared/utils/response.utils.ts";
 import { apiRequests } from "./requests/main.ts";
+import { System } from "modules/system/main.ts";
+import { FINGERPRINT_REGEX } from "shared/consts/fingerprint.consts.ts";
 
 export const api = () => {
   const load = async () => {
@@ -45,21 +47,51 @@ export const api = () => {
 
           if (!foundRequest) return getResponse(HttpStatusCode.NOT_FOUND);
 
-          let response = getResponse(HttpStatusCode.BAD_GATEWAY);
+          const fingerprint = request.headers.get("X-Device-Fingerprint");
+          const captchaToken = request.headers.get("X-Captcha-Token");
+
           try {
-            response = await foundRequest.handler({
+            if (
+              foundRequest.requiresFingerprint !== false &&
+              (!fingerprint || !FINGERPRINT_REGEX.test(fingerprint))
+            )
+              return getResponse(HttpStatusCode.UNAUTHORIZED);
+
+            if (
+              System.captcha.isEnabled() &&
+              foundRequest.requiresCaptcha &&
+              !(await System.captcha.checkToken(captchaToken))
+            )
+              return getResponse(HttpStatusCode.UNAUTHORIZED);
+
+            if (foundRequest.auth?.bearer) {
+              const token = request.headers
+                .get("authorization")
+                ?.match(/^Bearer\s+(.+)$/i)?.[1];
+
+              if (
+                !System.tokens.checkToken(
+                  foundRequest.auth.bearer,
+                  token,
+                  fingerprint,
+                )
+              )
+                return getResponse(HttpStatusCode.UNAUTHORIZED);
+            }
+
+            console.log("test");
+            return await foundRequest.handler({
               request,
               url,
               data:
-                request.headers.get("accept") === "application/json"
+                request.headers.get("content-type") === "application/json"
                   ? await request.json()
                   : null,
-              account: null,
+              fingerprint,
             });
           } catch (e) {
             console.error(e);
-          } finally {
-            return response;
+            return getResponse(HttpStatusCode.BAD_GATEWAY);
           }
         },
       );

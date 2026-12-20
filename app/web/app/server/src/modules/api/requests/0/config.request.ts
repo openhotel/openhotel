@@ -8,7 +8,11 @@ export const configGetRequest: RequestProps = {
   pathname: "/config",
   handler: () => {
     return getResponse(HttpStatusCode.OK, {
-      setup: System.setup.setupMode
+      setup: System.setup.setupMode,
+      captcha: System.captcha.isEnabled() ?{
+        url: System.captcha.getUrl(),
+        siteKey: System.captcha.getSiteKey()
+      } : null
     });
   },
 };

@@ -1,38 +1,61 @@
 import { getSetupCode } from "shared/utils/setup.utils.ts";
-import * as bcrypt from "@da/bcrypt";
-import { getRandomString } from "@shared/utils/random.utils.ts";
+import { AuthTokenPrefix } from "shared/enums/token.enums.ts";
+import { System } from "./main.ts";
+import { setEnvVariable } from "shared/utils/env.utils.ts";
 
 export const setup = () => {
   let $code: string | null = getSetupCode();
-  let hashedToken: string;
+
+  let $setupHashedToken: string | null = null;
+  let $setupFingerprint: string | null = null;
 
   let setupMode: boolean = true;
 
   const load = async () => {
+    if(System.isDevelopment())
+      $code = '000-000-000'
+    
     //TODO check if {setupMode} is true/false
     if (setupMode) {
       console.log(`Setup Code ### ${$code} ### Do not share it!`);
     }
   };
 
-  const generateToken = (code: string) => {
+  const generateToken = (code: string, fingerprint:string) => {
     if (code !== $code) throw new Error();
-    const token = getRandomString(16);
-    hashedToken = bcrypt.hashSync(token, bcrypt.genSaltSync(8));
-    $code = null;
+    const { token, hashedToken } = System.tokens.createToken(
+      AuthTokenPrefix.SETUP,
+    );
+    $setupFingerprint = fingerprint;
+    $setupHashedToken = hashedToken;
     return token;
   };
 
-  const checkToken = (token: string) => {
-    return bcrypt.compareSync(token, hashedToken);
+  const setupCaptcha = async (
+    enabled?: boolean,
+    url: string = "",
+    siteKey: string = "",
+    secretKey: string = "",
+  ) => {
+    await setEnvVariable("CAPTCHA_ENABLED", enabled ? "true" : "false");
+    await setEnvVariable("CAPTCHA_URL", url);
+    await setEnvVariable("CAPTCHA_SITE_KEY", siteKey);
+    await setEnvVariable("CAPTCHA_SECRET_KEY", secretKey);
   };
 
   return {
-    load,
     get setupMode() {
       return setupMode;
     },
+    get hashedToken() {
+      return $setupHashedToken;
+    },
+    get fingerprint() {
+      return $setupFingerprint;
+    },
+
+    load,
     generateToken,
-    checkToken,
+    setupCaptcha,
   };
 };

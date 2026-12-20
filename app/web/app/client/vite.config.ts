@@ -3,14 +3,15 @@ import react from "@vitejs/plugin-react";
 import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 
-const PROXY_URL = "http://127.0.0.1:20250";
-
 export default defineConfig({
   clearScreen: false,
   server: {
     port: 2025,
     proxy: {
-      "/api": PROXY_URL,
+      "^/0": {
+        target: "http://localhost:20250",
+        changeOrigin: true,
+      },
     },
     fs: { allow: [fileURLToPath(new URL("../../..", import.meta.url))] },
   },

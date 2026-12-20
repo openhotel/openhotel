@@ -1,28 +1,39 @@
 import { SystemProps } from "shared/types/system.types.ts";
 import { api } from "../api/main.ts";
 import { setup } from "./setup.ts";
+import { tokens } from "./tokens.ts";
+import { captcha } from "./captcha.ts";
 
 export const System = (() => {
+  const $captcha = captcha();
+  const $tokens = tokens();
   const $setup = setup();
   const $api = api();
 
-  let $version = 'development';
-  
-  const load = async ({
-      version
-  }: SystemProps) => {
-    $version = version === '__VERSION__' ? $version : version;
+  let $version = "development";
 
-    await $setup.load()
+  const load = async ({ version }: SystemProps) => {
+    $version = version === "__VERSION__" ? $version : version;
+
+    await $captcha.load();
+    await $setup.load();
     await $api.load();
 
     //hell
-    
   };
+
+  const isDevelopment = () => System.version === "development";
 
   return {
     load,
 
+    get version() {
+      return $version;
+    },
+    isDevelopment,
+
+    captcha: $captcha,
+    tokens: $tokens,
     setup: $setup,
     api: $api,
   };

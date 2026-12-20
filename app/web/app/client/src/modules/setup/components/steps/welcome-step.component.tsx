@@ -9,30 +9,48 @@ import { SelectComponent } from "shared/components/forms/select.component.tsx";
 import { useLanguage } from "shared/hooks/language/use-language.tsx";
 import { SETUP_DEBUG } from "shared/consts/development.consts";
 import { WELCOME_SETUP_SCHEMA } from "shared/consts/setup.consts";
+import { useApi } from "shared/hooks/use-api.tsx";
+import { useToken } from "shared/hooks/token/use-token.tsx";
+import { HttpStatusCode } from "@shared/enums/http-status-code.enums.ts";
 
 export const WelcomeStepComponent: React.FC<
   SetupStepProps<WelcomeStepForm>
 > = ({ onSubmit, defaultValues }) => {
   const { t, i18n } = useTranslation();
   const { changeLanguage } = useLanguage();
+  const { fetch } = useApi();
+  const { setToken } = useToken();
 
-  const { field, handleSubmit } = useAppForm<WelcomeStepForm>({
+  const { field, handleSubmit, setError } = useAppForm<WelcomeStepForm>({
     resolver: SETUP_DEBUG ? undefined : zodResolver(WELCOME_SETUP_SCHEMA),
     mode: "all",
     defaultValues,
   });
 
   const $onSubmit = useCallback(
-    (data: WelcomeStepForm) => {
-      //TODO api to check if code is valid
+    async (data: WelcomeStepForm) => {
+      const response = await fetch<{ token: string }, { code: string }>({
+        pathname: "/0/setup/token",
+        method: "POST",
+        body: {
+          code: data.code,
+        },
+      });
+
+      if (response.status !== HttpStatusCode.OK)
+        return setError("code", {
+          message: "setup.steps.welcome.code.invalid",
+        });
+
+      setToken(response.token);
       onSubmit(data);
     },
-    [onSubmit],
+    [onSubmit, setError, setToken, onSubmit],
   );
 
   const onChangeLanguage = useCallback(
     (event: React.ChangeEvent<HTMLSelectElement>) => {
-      changeLanguage(event.target.value);
+      changeLanguage(event.target.value).catch(console.error)
     },
     [changeLanguage],
   );

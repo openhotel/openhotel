@@ -149,9 +149,35 @@ export const ADMIN_SETUP_SCHEMA = z.object({
 
 export const CAPTCHA_SETUP_SCHEMA = z.object({
   enabled: z.boolean(),
-  url: z.url(),
+  url: z.string(),
   key: z.string(),
   secret: z.string(),
+}).superRefine((data, ctx) => {
+  if (!data.enabled) return;
+
+  if (!z.url().safeParse(data.url).success) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["url"],
+      message: "setup.steps.captcha.url.error",
+    });
+  }
+
+  if (!data.key.trim()) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["key"],
+      message: "setup.steps.captcha.key.error",
+    });
+  }
+
+  if (!data.secret.trim()) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["secret"],
+      message: "setup.steps.captcha.secret.error",
+    });
+  }
 });
 
 export const EMAIL_SETUP_SCHEMA = z.object({

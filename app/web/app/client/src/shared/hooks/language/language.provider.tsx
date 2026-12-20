@@ -14,7 +14,9 @@ export const LanguageProvider: React.FunctionComponent<ConfigProps> = ({
 
   useEffect(() => {
     if (i18next.isInitialized) return setLoaded(true);
-    initI18n().then(() => setLoaded(true));
+    initI18n()
+      .then(() => setLoaded(true))
+      .catch(console.log);
   }, []);
 
   const changeLanguage = useCallback(async (language: string) => {

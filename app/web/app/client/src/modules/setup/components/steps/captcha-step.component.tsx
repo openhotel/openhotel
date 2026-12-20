@@ -10,33 +10,81 @@ import { SETUP_DEBUG } from "shared/consts/development.consts.ts";
 import { CheckboxComponent } from "shared/components/forms/checkbox-component.tsx";
 import { getRandomNumber } from "@shared/utils/random.utils.ts";
 import { LabelComponent } from "shared/components/label.component.tsx";
+import { useApi } from "shared/hooks/use-api.tsx";
+import { useConfig } from "shared/hooks/config/use-config.tsx";
+import { HttpStatusCode } from "@shared/enums/http-status-code.enums.ts";
 
 export const CaptchaStepComponent: React.FC<
   SetupStepProps<CaptchaStepForm>
 > = ({ onSubmit, defaultValues, onBack }) => {
   const { t } = useTranslation();
+  const { fetch } = useApi();
+  const { fetchConfig, config } = useConfig();
 
   const [checkStatus, setCheckStatus] = useState<
     "unchecked" | "reachable" | "not_reachable"
   >("unchecked");
 
-  const { field, handleSubmit, watch } = useAppForm<CaptchaStepForm>({
-    resolver: SETUP_DEBUG ? undefined : zodResolver(CAPTCHA_SETUP_SCHEMA),
-    mode: "all",
-    defaultValues: { ...defaultValues },
-  });
+  const { field, handleSubmit, watch, getValues } = useAppForm<CaptchaStepForm>(
+    {
+      resolver: SETUP_DEBUG ? undefined : zodResolver(CAPTCHA_SETUP_SCHEMA),
+      mode: "all",
+      defaultValues: {
+        enabled: Boolean(config.captcha),
+        key: config?.captcha?.siteKey,
+        url: config?.captcha?.url,
+        ...defaultValues,
+      },
+    },
+  );
 
   const enabled = watch("enabled");
 
-  const onClickCheck = useCallback(() => {
-    //TODO <
-    setCheckStatus(getRandomNumber(0, 1) === 0 ? "not_reachable" : "reachable");
-  }, [setCheckStatus]);
+  const onClickCheck = useCallback(async () => {
+    setCheckStatus("unchecked");
+
+    try {
+      const { enabled, key, secret, url } = getValues();
+      const patchResponse = await fetch({
+        pathname: "/0/setup/captcha",
+        method: "PATCH",
+        body: {
+          enabled: enabled ? "true" : "false",
+          url,
+          siteKey: key,
+          secretKey: secret,
+        },
+      });
+      if (patchResponse.status !== HttpStatusCode.OK)
+        return setCheckStatus("not_reachable");
+
+      await fetchConfig();
+      const checkResponse = await fetch({
+        pathname: "/0/setup/captcha",
+        method: "GET",
+        captcha: true,
+      });
+      if (checkResponse.status !== HttpStatusCode.OK)
+        return setCheckStatus("not_reachable");
+
+      setCheckStatus("reachable");
+    } catch (e) {
+      console.error(e);
+      setCheckStatus("not_reachable");
+    }
+  }, [fetch, getValues, setCheckStatus]);
+
+  const $onSubmit = useCallback(
+    (data: CaptchaStepForm) => {
+      onSubmit(data);
+    },
+    [onSubmit],
+  );
 
   return (
     <form
       className="p-card flex gap-6 flex-col"
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={handleSubmit($onSubmit)}
     >
       <div className="flex gap-3 flex-col">
         <label className="title">{t("setup.steps.captcha.title")}</label>

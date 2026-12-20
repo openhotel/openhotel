@@ -1,11 +1,12 @@
-import { Account } from "./account.types.ts";
+import { AuthTokenPrefix } from "shared/enums/token.enums.ts";
 
 export type RequestAccess = "public" | "setup" | "token";
 
-export type BaseRequestHandlerProps<Data>= {
+export type BaseRequestHandlerProps<Data> = {
   request: Request;
   url: URL;
-  data?: Data
+  fingerprint?: string | null | undefined;
+  data?: Data;
 };
 
 export type BaseResponse = Response | Promise<Response>;
@@ -18,16 +19,16 @@ export type SetupRequestHandler<Data> = (
   props: BaseRequestHandlerProps<Data>,
 ) => BaseResponse;
 
-export type TokenRequestHandler<Data> = (
-  props: BaseRequestHandlerProps<Data> & { account: Account },
-) => BaseResponse;
-
-export type BaseRequestProps  = {
+export type BaseRequestProps = {
   pathname?: string;
   method: string;
+  auth?: {
+    bearer?: AuthTokenPrefix;
+  };
+  requiresFingerprint?: boolean;
+  requiresCaptcha?: boolean;
 };
 
-export type RequestProps<Data extends any = any>  =
-  | (BaseRequestProps & { access?: "public"; handler: PublicRequestHandler<Data> })
-  | (BaseRequestProps & { access: "setup"; handler: SetupRequestHandler<Data> })
-  | (BaseRequestProps & { access: "token"; handler: TokenRequestHandler<Data> });
+export type RequestProps<Data extends unknown = unknown> = BaseRequestProps & {
+  handler: PublicRequestHandler<Data>;
+};

@@ -2,7 +2,7 @@ import { RequestProps } from "shared/types/request.types.ts";
 
 export const getRequestPath = (
   pathname: string,
-  ...requests: RequestProps[]
+  ...requests: RequestProps<any>[]
 ): RequestProps[] =>
   requests.map((request) => ({
     ...request,

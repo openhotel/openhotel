@@ -34,17 +34,19 @@ export const ReviewStepComponent: React.FC<SetupStepProps> = ({
                 <label className="font-bold mt-3 py-1">
                   {t(`setup.steps.${setupKey}.label`)}
                 </label>
-                {Object.keys(data)
-                  .filter((key) => !key.includes("password"))
-                  .map((key) => (
-                    <div
-                      key={setupKey + key}
-                      className="flex justify-between py-1"
-                    >
-                      <label>{t(`setup.steps.${setupKey}.${key}.title`)}</label>
-                      <label className="font-bold">{data[key]}</label>
-                    </div>
-                  ))}
+                {Object.keys(data).map((key) => (
+                  <div
+                    key={setupKey + key}
+                    className="flex justify-between py-1"
+                  >
+                    <label>{t(`setup.steps.${setupKey}.${key}.title`)}</label>
+                    <label className="font-bold">
+                      {key.includes("password") || key.includes("secret")
+                        ? "**********"
+                        : data[key]}
+                    </label>
+                  </div>
+                ))}
               </div>
             );
           })}

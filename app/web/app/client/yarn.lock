@@ -5,6 +5,13 @@ __metadata:
   version: 8
   cacheKey: 10c0
 
+"@cap.js/widget@npm:0.1.63":
+  version: 0.1.63
+  resolution: "@cap.js/widget@npm:0.1.63"
+  checksum: 10c0/e85e4ab425464d0f5d329717f60ccec19648dd549880abf76cb0060ae7aff9a3a50c29356b273773d7d5c19b98dc12d910547da59378a0a1838b8e7384311cc4
+  languageName: node
+  linkType: hard
+
 "@emnapi/core@npm:2.0.0-beta.2":
   version: 2.0.0-beta.2
   resolution: "@emnapi/core@npm:2.0.0-beta.2"
@@ -531,6 +538,13 @@ __metadata:
   peerDependencies:
     vite: ^5.2.0 || ^6 || ^7 || ^8
   checksum: 10c0/620c1087da9bc7a27f0b4771c626674f9f22c50d89d064f925072d5cc0721763236b5f5125beb7b815bc0ed58c788920d40e738320beb4c856041a31ddafb032
+  languageName: node
+  linkType: hard
+
+"@thumbmarkjs/thumbmarkjs@npm:^0.19.1":
+  version: 0.19.1
+  resolution: "@thumbmarkjs/thumbmarkjs@npm:0.19.1"
+  checksum: 10c0/3234cd7a03fb24dd5ea25983aa80009d2752579cc48a8765b8f67c7e6ac77391f44307fb49472334323874eea12df2250c3bf7172cf1847c891cec674c3708a0
   languageName: node
   linkType: hard
 
@@ -1292,9 +1306,11 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "root-workspace-0b6124@workspace:."
   dependencies:
+    "@cap.js/widget": "npm:0.1.63"
     "@hookform/resolvers": "npm:7.0.8"
     "@rollup/plugin-alias": "npm:5.1.0"
     "@tailwindcss/vite": "npm:4.3.5"
+    "@thumbmarkjs/thumbmarkjs": "npm:^0.19.1"
     "@types/node": "npm:22.13.9"
     "@types/react": "npm:19.3.0"
     "@types/react-dom": "npm:19.3.0"
