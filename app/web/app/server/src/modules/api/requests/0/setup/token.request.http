@@ -1,0 +1,8 @@
+
+POST {{HostAddress}}/0/setup/token
+Content-Type: application/json
+Accept: application/json
+
+{
+  "code": "9UY-Y4W-RLM"
+}

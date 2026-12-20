@@ -1,6 +1,6 @@
 {
   "tasks": {
-    "start": "deno run -A --watch=./src --unstable-kv --unstable-cron --env-file=.env.local mod.ts",
+    "start": "deno run -A --watch=./src --unstable-kv --unstable-cron --env-file=.env mod.ts",
     "start:nowatch": "deno run -A --unstable-kv --unstable-cron mod.ts",
 
     "compile": "deno compile -A --unstable-kv --unstable-cron --no-check",
@@ -17,11 +17,12 @@
     "test:watch": "(cd ./__tests__ && deno task test:watch) & deno task start --testMode"
   },
   "imports": {
-    "system/": "./src/system/",
+    "@da/bcrypt": "jsr:@da/bcrypt@^1.0.1",
+
+    "shared/": "./src/shared/",
     "modules/": "./src/modules/",
 
-    "@shared/": "../../../shared/src/",
-    "@std/cli": "jsr:@std/cli@^1.0.32"
+    "@shared/": "../../../shared/src/"
   },
   "nodeModulesDir": "auto"
 }

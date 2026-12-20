@@ -1,23 +1,15 @@
 {
   "tasks": {
-    "install": "corepack enable && (deno task install:base & deno task install:openhotel & deno task install:auth & deno task install:onet & deno task install:shared & deno task install:web & deno task install:static & deno task install:asset-editor)",
+    "install": "corepack enable && (deno task install:base & deno task install:openhotel & deno task install:web)",
     "install:base": "yarn install --immutable",
     "install:openhotel": "cd app/openhotel && deno task install",
-    "install:auth": "cd app/auth && deno task install",
-    "install:onet": "cd app/onet && deno install",
     "install:shared": "cd app/shared && deno task install",
     "install:web": "cd app/web && deno task install",
-    "install:static": "cd app/static && deno task install",
-    "install:asset-editor": "cd app/asset-editor && deno task install",
 
     "start": "deno task start:openhotel",
-    "start:all": "deno task start:auth & deno task start:onet & deno task start:web & deno task start:static & deno task start:asset-editor & deno task start:openhotel",
+    "start:all": "deno task start:openhotel & deno task start:web",
     "start:openhotel": "cd app/openhotel && deno task start",
-    "start:auth": "cd app/auth && deno task start",
     "start:web": "cd app/web && deno task start",
-    "start:onet": "cd app/onet && deno task start",
-    "start:static": "cd app/static && deno task start",
-    "start:asset-editor": "cd app/asset-editor && deno task start",
 
     "dev:setup": "cd .docker/dev && deno task setup",
     "dev:seed": "cd .docker/dev && deno task seed",

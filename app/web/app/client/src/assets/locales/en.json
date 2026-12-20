@@ -17,6 +17,32 @@
           "hint": "Choose your hotel default language. Guests can pick their own from the available ones."
         }
       },
+      "captcha": {
+        "label": "Captcha",
+        "title": "Captcha",
+        "description": "Start your Cap (trycap.dev) service, then create a site key to configure it.",
+        "check": "Check",
+        "status": {
+          "unchecked": "Unchecked",
+          "reachable": "Reachable",
+          "not_reachable": "Not reachable"
+        },
+        "enabled": {
+          "title": "Enable captcha on the hotel"
+        },
+        "url": {
+          "title": "Cap service URL",
+          "hint": "Full URL, e.g. https://example.com"
+        },
+        "key": {
+          "title": "Site Key",
+          "hint": "Paste your public Site Key"
+        },
+        "secret": {
+          "title": "Secret Key",
+          "hint": "Paste your private Secret Key"
+        }
+      },
       "hotel": {
         "label": "Hotel information",
         "title": "Hotel information",

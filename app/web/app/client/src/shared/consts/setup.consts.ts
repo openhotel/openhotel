@@ -32,6 +32,14 @@ const AdminStepComponent: React.ComponentType<SetupStepProps> = lazy(() =>
   ),
 );
 
+const CaptchaStepComponent: React.ComponentType<SetupStepProps> = lazy(() =>
+  import("modules/setup/components/steps/captcha-step.component.tsx").then(
+    (m) => ({
+      default: m.CaptchaStepComponent,
+    }),
+  ),
+);
+
 const EmailStepComponent: React.ComponentType<SetupStepProps> = lazy(() =>
   import("modules/setup/components/steps/email-step.component.tsx").then(
     (m) => ({
@@ -139,6 +147,13 @@ export const ADMIN_SETUP_SCHEMA = z.object({
 //   message: "setup.steps.admin.repeat_password.error",
 // });
 
+export const CAPTCHA_SETUP_SCHEMA = z.object({
+  enabled: z.boolean(),
+  url: z.url(),
+  key: z.string(),
+  secret: z.string(),
+});
+
 export const EMAIL_SETUP_SCHEMA = z.object({
   server: z.string(),
   port: z.number(),
@@ -244,6 +259,12 @@ export const SETUP_STEPS = [
     label: "setup.steps.welcome.label",
     render: WelcomeStepComponent,
     schema: WELCOME_SETUP_SCHEMA,
+  },
+  {
+    key: "captcha",
+    label: "setup.steps.captcha.label",
+    render: CaptchaStepComponent,
+    schema: CAPTCHA_SETUP_SCHEMA,
   },
   {
     key: "hotel",

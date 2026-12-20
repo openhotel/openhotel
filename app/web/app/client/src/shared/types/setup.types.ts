@@ -2,6 +2,7 @@ import React from "react";
 import { z, ZodObject } from "zod";
 import {
   ADMIN_SETUP_SCHEMA,
+  CAPTCHA_SETUP_SCHEMA,
   EMAIL_SETUP_SCHEMA,
   HOTEL_SETUP_SCHEMA,
   MANAGED_ADMIN_SETUP_SCHEMA,
@@ -57,6 +58,7 @@ export type WelcomeStepForm = z.infer<typeof WELCOME_SETUP_SCHEMA>;
 export type ModeStepForm = z.infer<typeof MODE_SETUP_SCHEMA>;
 export type RegistrationStepForm = z.infer<typeof REGISTRATION_SETUP_SCHEMA>;
 export type AdminStepForm = z.infer<typeof ADMIN_SETUP_SCHEMA>;
+export type CaptchaStepForm = z.infer<typeof CAPTCHA_SETUP_SCHEMA>;
 export type EmailStepForm = z.infer<typeof EMAIL_SETUP_SCHEMA>;
 export type HotelStepForm = z.infer<typeof HOTEL_SETUP_SCHEMA>;
 export type ManagedNetworkStepForm = z.infer<
