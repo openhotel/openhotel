@@ -192,6 +192,9 @@
         "test_email": "Test email",
         "send_test_email": "Send a test email",
         "hint_test_email": "Verify if emails are arriving correctly. You can skip this check.",
+        "enabled": {
+          "title": "Enabled"
+        },
         "server": {
           "title": "SMTP Server"
         },
@@ -207,7 +210,7 @@
         "password": {
           "title": "SMTP password"
         },
-        "from": {
+        "email": {
           "title": "Send from"
         }
       },
@@ -215,9 +218,14 @@
         "label": "Review"
       }
     },
+    "review": {
+      "title": "Review",
+      "description": "Review all the information before finishing the setup. You can go back to change it."
+    },
     "navigation": {
       "next": "Next",
       "back": "Back"
-    }
+    },
+    "finish_setup": "Finish Setup"
   }
 }

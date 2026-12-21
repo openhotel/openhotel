@@ -7,7 +7,7 @@ import { EMAIL_SETUP_SCHEMA } from "shared/consts/setup.consts.ts";
 import { useTranslation } from "react-i18next";
 import { InputComponent } from "shared/components/forms/input.component.tsx";
 import { SETUP_DEBUG } from "shared/consts/development.consts.ts";
-import { SelectComponent } from "shared/components/forms/select.component.tsx";
+import { CheckboxComponent } from "shared/components/forms/checkbox-component.tsx";
 
 export const EmailStepComponent: React.FC<SetupStepProps<EmailStepForm>> = ({
   onSubmit,
@@ -16,11 +16,18 @@ export const EmailStepComponent: React.FC<SetupStepProps<EmailStepForm>> = ({
 }) => {
   const { t } = useTranslation();
 
-  const { field, handleSubmit } = useAppForm<EmailStepForm>({
+  const { field, handleSubmit, watch } = useAppForm<EmailStepForm>({
     resolver: SETUP_DEBUG ? undefined : zodResolver(EMAIL_SETUP_SCHEMA),
     mode: "all",
-    defaultValues: { server: "smtp.example.com", port: 587, ...defaultValues },
+    defaultValues: {
+      enabled: false,
+      server: "smtp.example.com",
+      port: 465,
+      ...defaultValues,
+    },
   });
+
+  const enabled = watch("enabled");
 
   return (
     <form
@@ -29,47 +36,50 @@ export const EmailStepComponent: React.FC<SetupStepProps<EmailStepForm>> = ({
     >
       <div className="flex gap-3 flex-col">
         <label className="title">{t("setup.steps.email.title")}</label>
-        <InputComponent
-          title={t("setup.steps.email.server.title")}
-          className="max-w-100"
-          {...field("server")}
+        <CheckboxComponent
+          title={t("setup.steps.email.enabled.title")}
+          {...field("enabled")}
         />
         <div className="flex gap-3">
           <InputComponent
-            title={t("setup.steps.email.port.title")}
+            title={t("setup.steps.email.server.title")}
             className="max-w-100 w-1/2"
+            disabled={!enabled}
+            {...field("server")}
+          />
+          <InputComponent
+            title={t("setup.steps.email.port.title")}
+            className="max-w-100 w-1/4"
+            disabled={!enabled}
             {...field("port")}
           />
-          <SelectComponent
-            title={t("setup.steps.email.security.title")}
-            className="max-w-100 w-1/2"
-            {...field("security")}
-          >
-            <option>STARTTLS</option>
-          </SelectComponent>
         </div>
         <InputComponent
           title={t("setup.steps.email.user.title")}
           className="max-w-100"
+          disabled={!enabled}
           {...field("user")}
         />
         <InputComponent
           title={t("setup.steps.email.password.title")}
           className="max-w-100"
+          disabled={!enabled}
           {...field("password")}
         />
         <InputComponent
-          title={t("setup.steps.email.from.title")}
+          title={t("setup.steps.email.email.title")}
           className="max-w-100"
-          {...field("from")}
+          disabled={!enabled}
+          {...field("email")}
         />
         <hr className="border-0 border-t border-dotted border-(--line)" />
         <div className="flex gap-3">
           <InputComponent
             placeholder={t("setup.steps.email.test_email")}
             className="max-w-100 w-1/2"
+            disabled={!enabled}
           />
-          <ButtonComponent type="button">
+          <ButtonComponent type="button" disabled={!enabled}>
             {t("setup.steps.email.send_test_email")}
           </ButtonComponent>
         </div>

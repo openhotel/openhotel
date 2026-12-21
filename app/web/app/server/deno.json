@@ -17,7 +17,9 @@
     "test:watch": "(cd ./__tests__ && deno task test:watch) & deno task start --testMode"
   },
   "imports": {
-    "@da/bcrypt": "jsr:@da/bcrypt@^1.0.1",
+    "@da/bcrypt": "jsr:@da/bcrypt@1.0.1",
+    "nodemailer": "npm:nodemailer@6.9.15",
+    "@types/nodemailer": "npm:@types/nodemailer@6.4.1",
 
     "shared/": "./src/shared/",
     "modules/": "./src/modules/",

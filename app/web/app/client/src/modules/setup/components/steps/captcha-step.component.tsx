@@ -8,7 +8,6 @@ import { useTranslation } from "react-i18next";
 import { InputComponent } from "shared/components/forms/input.component.tsx";
 import { SETUP_DEBUG } from "shared/consts/development.consts.ts";
 import { CheckboxComponent } from "shared/components/forms/checkbox-component.tsx";
-import { getRandomNumber } from "@shared/utils/random.utils.ts";
 import { LabelComponent } from "shared/components/label.component.tsx";
 import { useApi } from "shared/hooks/use-api.tsx";
 import { useConfig } from "shared/hooks/config/use-config.tsx";

@@ -147,46 +147,92 @@ export const ADMIN_SETUP_SCHEMA = z.object({
 //   message: "setup.steps.admin.repeat_password.error",
 // });
 
-export const CAPTCHA_SETUP_SCHEMA = z.object({
+export const CAPTCHA_SETUP_SCHEMA = z
+  .object({
+    enabled: z.boolean(),
+    url: z.string(),
+    key: z.string(),
+    secret: z.string(),
+  })
+  .superRefine((data, ctx) => {
+    if (!data.enabled) return;
+
+    if (!z.url().safeParse(data.url).success) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["url"],
+        message: "setup.steps.captcha.url.error",
+      });
+    }
+
+    if (!data.key.trim()) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["key"],
+        message: "setup.steps.captcha.key.error",
+      });
+    }
+
+    if (!data.secret.trim()) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["secret"],
+        message: "setup.steps.captcha.secret.error",
+      });
+    }
+  });
+
+export const EMAIL_SETUP_SCHEMA = z
+.object({
   enabled: z.boolean(),
-  url: z.string(),
-  key: z.string(),
-  secret: z.string(),
-}).superRefine((data, ctx) => {
-  if (!data.enabled) return;
-
-  if (!z.url().safeParse(data.url).success) {
-    ctx.addIssue({
-      code: "custom",
-      path: ["url"],
-      message: "setup.steps.captcha.url.error",
-    });
-  }
-
-  if (!data.key.trim()) {
-    ctx.addIssue({
-      code: "custom",
-      path: ["key"],
-      message: "setup.steps.captcha.key.error",
-    });
-  }
-
-  if (!data.secret.trim()) {
-    ctx.addIssue({
-      code: "custom",
-      path: ["secret"],
-      message: "setup.steps.captcha.secret.error",
-    });
-  }
-});
-
-export const EMAIL_SETUP_SCHEMA = z.object({
   server: z.string(),
   port: z.number(),
-  security: z.string(),
   user: z.string(),
   password: z.string(),
-  from: z.email(),
+  email: z.string(),
+})
+.superRefine((data, ctx) => {
+  if (!data.enabled) return;
+
+  if (!data.server.trim()) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["server"],
+      message: "setup.steps.email.server.error",
+    });
+  }
+
+  if (!data.port || data.port <= 0) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["port"],
+      message: "setup.steps.email.port.error",
+    });
+  }
+
+  if (!data.user.trim()) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["user"],
+      message: "setup.steps.email.user.error",
+    });
+  }
+
+  if (!z.email().safeParse(data.email).success) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["email"],
+      message: "setup.steps.email.email.error",
+    });
+  }
+
+  if (!data.password.trim()) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["password"],
+      message: "setup.steps.email.password.error",
+    });
+  }
 });
 
 export const NETWORK_CONFIG_SETUP_SCHEMA = z.object({

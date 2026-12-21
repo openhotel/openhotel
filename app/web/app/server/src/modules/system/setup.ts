@@ -43,6 +43,22 @@ export const setup = () => {
     await setEnvVariable("CAPTCHA_SECRET_KEY", secretKey);
   };
 
+  const setupEmail = async (
+    enabled?: boolean,
+    server: string = "",
+    port: number = 465,
+    user: string = "",
+    password: string = '',
+    email: string = ''
+  ) => {
+    await setEnvVariable("EMAIL_ENABLED", enabled ? "true" : "false");
+    await setEnvVariable("EMAIL_SERVER", server);
+    await setEnvVariable("EMAIL_PORT", port + '');
+    await setEnvVariable("EMAIL_USER", user);
+    await setEnvVariable("EMAIL_PASSWORD", password);
+    await setEnvVariable("EMAIL_FROM", email);
+  };
+
   return {
     get setupMode() {
       return setupMode;
@@ -57,5 +73,6 @@ export const setup = () => {
     load,
     generateToken,
     setupCaptcha,
+    setupEmail
   };
 };

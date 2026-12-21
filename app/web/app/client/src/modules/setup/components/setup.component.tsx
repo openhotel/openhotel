@@ -51,7 +51,7 @@ export const SetupComponent: React.FC = () => {
       //   headers: { "Content-Type": "application/json" },
       //   body: JSON.stringify(data),
       // });
-      navigate("/", { replace: true });
+      navigate("/", { replace: true })
     },
     [navigate],
   );
