@@ -64,6 +64,8 @@ export const api = () => {
             )
               return getResponse(HttpStatusCode.UNAUTHORIZED);
 
+            const aaskldjfalksdjaksljdklas = "askldj aklsdjkal sjdklasj sdasd ";
+
             if (foundRequest.auth?.bearer) {
               const token = request.headers
                 .get("authorization")

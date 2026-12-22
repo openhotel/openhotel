@@ -32,15 +32,18 @@
         },
         "url": {
           "title": "Cap service URL",
-          "hint": "Full URL, e.g. https://example.com"
+          "hint": "Full URL, e.g. https://example.com",
+          "error": "Invalid URL"
         },
         "key": {
           "title": "Site Key",
-          "hint": "Paste your public Site Key"
+          "hint": "Paste your public Site Key",
+          "error": "Invalid Site Key"
         },
         "secret": {
           "title": "Secret Key",
-          "hint": "Paste your private Secret Key"
+          "hint": "Paste your private Secret Key",
+          "error": "Invalid Secret Key"
         }
       },
       "hotel": {
@@ -193,25 +196,31 @@
         "send_test_email": "Send a test email",
         "hint_test_email": "Verify if emails are arriving correctly. You can skip this check.",
         "enabled": {
-          "title": "Enabled"
+          "title": "Enable emails on the hotel"
         },
         "server": {
-          "title": "SMTP Server"
+          "title": "SMTP Server",
+          "error": "Invalid SMTP Server"
         },
         "port": {
-          "title": "Port"
-        },
-        "security": {
-          "title": "Security"
+          "title": "Port",
+          "error": "Invalid Port"
         },
         "user": {
-          "title": "SMTP user"
+          "title": "SMTP user",
+          "error": "Invalid User"
         },
         "password": {
-          "title": "SMTP password"
+          "title": "SMTP password",
+          "error": "Invalid Password"
         },
         "email": {
           "title": "Send from"
+        },
+        "status": {
+          "unchecked": "Unchecked",
+          "email_sent": "Email sent!",
+          "not_reachable": "Not reachable"
         }
       },
       "review": {
@@ -224,8 +233,8 @@
     },
     "navigation": {
       "next": "Next",
-      "back": "Back"
-    },
-    "finish_setup": "Finish Setup"
+      "back": "Back",
+      "finish_setup": "Finish Setup"
+    }
   }
 }
