@@ -1,0 +1,240 @@
+{
+  "setup": {
+    "steps": {
+      "label": "Steps",
+      "description": "Everything can be changed later, except the mode.",
+      "welcome": {
+        "label": "Welcome",
+        "title": "OpenHotel Setup Wizard!",
+        "description": "Complete this wizard to get your hotel running. It only takes a few minutes.",
+        "code": {
+          "title": "Setup code",
+          "hint": "The server prints a one-time code in its log when it starts empty. This keeps strangers from setting up your server first.",
+          "error": "Invalid code!"
+        },
+        "language": {
+          "title": "Language",
+          "hint": "Choose your hotel default language. Guests can pick their own from the available ones."
+        }
+      },
+      "captcha": {
+        "label": "Captcha",
+        "title": "Captcha",
+        "description": "Start your Cap (trycap.dev) service, then create a site key to configure it.",
+        "check": "Check",
+        "status": {
+          "unchecked": "Unchecked",
+          "reachable": "Reachable",
+          "not_reachable": "Not reachable"
+        },
+        "enabled": {
+          "title": "Enable captcha on the hotel"
+        },
+        "url": {
+          "title": "Cap service URL",
+          "hint": "Full URL, e.g. https://example.com",
+          "error": "Invalid URL"
+        },
+        "key": {
+          "title": "Site Key",
+          "hint": "Paste your public Site Key",
+          "error": "Invalid Site Key"
+        },
+        "secret": {
+          "title": "Secret Key",
+          "hint": "Paste your private Secret Key",
+          "error": "Invalid Secret Key"
+        }
+      },
+      "hotel": {
+        "label": "Hotel information",
+        "title": "Hotel information",
+        "name": {
+          "title": "Hotel name"
+        },
+        "description": {
+          "title": "Short description (optional)"
+        },
+        "website": {
+          "title": "Main website (this site)"
+        },
+        "client": {
+          "title": "Client (game website)"
+        }
+      },
+      "mode": {
+        "label": "Choose a mode",
+        "title": "Choose a mode",
+        "mode": {
+          "title": "Hotel mode",
+          "managed": {
+            "title": "Managed",
+            "recommended": "Recommended",
+            "hint": "Joins an existing network such as openhotel.club. You get a license from the network and guests use their network account."
+          },
+          "standalone": {
+            "title": "Standalone",
+            "hint": "One hotel on its own, with its own accounts. No network, no license."
+          },
+          "network": {
+            "title": "Network",
+            "hint": "You run the network: accounts, hotels, licenses and news. Your first hotel is part of it."
+          },
+          "error": "Select one mode!"
+        }
+      },
+      "managed": {
+        "label": "Managed config"
+      },
+      "managed_network": {
+        "label": "Network",
+        "title": "Network",
+        "official": "official",
+        "other_network": "Other network",
+        "check": "Check network",
+        "status": {
+          "unchecked": "Unchecked",
+          "reachable": "Reachable",
+          "not_reachable": "Not reachable"
+        },
+        "network": {
+          "title": "Select a network"
+        },
+        "network_url": {
+          "title": "Network address",
+          "hint": "Where this server is going to reach. Hotels and guests connect there."
+        }
+      },
+      "managed_license": {
+        "label": "License",
+        "title": "License",
+        "description": "Your hotel needs a licence from the network. Sign in on the network, create the license there and approve this hotel.",
+        "hotel_code": "Hotel code",
+        "generate_license": "Generate license",
+        "generate_new_code": "Generate new code",
+        "license": {
+          "title": "License",
+          "hint": "Do not share this license with anyone. If you think that someone had access to it, generate a new one."
+        },
+        "verify_license": "Verify license",
+        "status": {
+          "unverified": "Unverified",
+          "verified": "Verified",
+          "not_valid": "Not valid"
+        }
+      },
+      "managed_admin": {
+        "label": "Admin",
+        "title": "Admin",
+        "description": "Sign in as an administrator and owner of this hotel.",
+        "account_id": "Account id",
+        "account_email": "Account email",
+        "role": "Hotel role",
+        "hotel_admin": "Admin",
+        "log_in": "Log in",
+        "logout": "Logout"
+      },
+      "network": {
+        "label": "Network config"
+      },
+      "network_config": {
+        "title": "Network",
+        "label": "Network",
+        "name": {
+          "title": "Network name"
+        }
+      },
+      "registration": {
+        "label": "Registration",
+        "title": "Registration",
+        "description": "Select what kind of registration you want for your hotel, this configuration can be changed later.",
+        "mode": {
+          "title": "Registration mode",
+          "public": {
+            "title": "Public",
+            "hint": "All guests are welcome!"
+          },
+          "invitation": {
+            "title": "Invitation",
+            "hint": "Guests need an invitation to join."
+          },
+          "disabled": {
+            "title": "Disabled",
+            "hint": "No guests allowed!"
+          },
+          "error": "Select one mode!"
+        }
+      },
+      "standalone": {
+        "label": "Standalone config",
+        "title": "Standalone config"
+      },
+      "admin": {
+        "label": "Admin",
+        "title": "Admin",
+        "username": {
+          "title": "Admin username",
+          "error": "Username needs to be between 3 and 16 characters, without spaces"
+        },
+        "email": {
+          "title": "Email",
+          "error": "Email is not valid"
+        },
+        "password": {
+          "title": "Password",
+          "error": "Password needs to be at least 8 characters length"
+        },
+        "repeat_password": {
+          "title": "Repeat password",
+          "error": "Passwords don't match"
+        }
+      },
+      "email": {
+        "label": "Email configuration",
+        "title": "Email configuration",
+        "test_email": "Test email",
+        "send_test_email": "Send a test email",
+        "hint_test_email": "Verify if emails are arriving correctly. You can skip this check.",
+        "enabled": {
+          "title": "Enable emails on the hotel"
+        },
+        "server": {
+          "title": "SMTP Server",
+          "error": "Invalid SMTP Server"
+        },
+        "port": {
+          "title": "Port",
+          "error": "Invalid Port"
+        },
+        "user": {
+          "title": "SMTP user",
+          "error": "Invalid User"
+        },
+        "password": {
+          "title": "SMTP password",
+          "error": "Invalid Password"
+        },
+        "email": {
+          "title": "Send from"
+        },
+        "status": {
+          "unchecked": "Unchecked",
+          "email_sent": "Email sent!",
+          "not_reachable": "Not reachable"
+        }
+      },
+      "review": {
+        "label": "Review"
+      }
+    },
+    "review": {
+      "title": "Review",
+      "description": "Review all the information before finishing the setup. You can go back to change it."
+    },
+    "navigation": {
+      "next": "Next",
+      "back": "Back",
+      "finish_setup": "Finish Setup"
+    }
+  }
+}

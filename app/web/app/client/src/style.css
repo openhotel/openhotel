@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+@import "./shared/styles/colors.styles.css";
+@import "./shared/styles/core.styles.css";
+@import "./shared/styles/setup.styles.css";
