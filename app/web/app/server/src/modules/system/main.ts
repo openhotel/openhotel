@@ -3,18 +3,21 @@ import { api } from "../api/main.ts";
 import { setup } from "./setup.ts";
 import { tokens } from "./tokens.ts";
 import { captcha } from "./captcha.ts";
+import { email } from "./email.ts";
 
 export const System = (() => {
   const $captcha = captcha();
   const $tokens = tokens();
   const $setup = setup();
   const $api = api();
+  const $email = email();
 
   let $version = "development";
 
   const load = async ({ version }: SystemProps) => {
     $version = version === "__VERSION__" ? $version : version;
 
+    await $email.load();
     await $captcha.load();
     await $setup.load();
     await $api.load();
@@ -36,5 +39,6 @@ export const System = (() => {
     tokens: $tokens,
     setup: $setup,
     api: $api,
+    email: $email
   };
 })();

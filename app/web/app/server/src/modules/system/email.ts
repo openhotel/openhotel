@@ -1,11 +1,18 @@
 import nodemailer from "nodemailer";
 import type { Transporter } from "@types/nodemailer";
+import { RawEmailProps } from "shared/types/email.types.ts";
 
 export const email = () => {
   let transporter: Transporter | null = null;
 
+  const load = async () => {
+    await loadTransporter();
+  };
+
+  const isEnabled = () => Deno.env.get("EMAIL_ENABLED") === "true";
+
   const loadTransporter = async () => {
-    if (Deno.env.get("EMAIL_ENABLED") !== "true") return;
+    if (!isEnabled()) return;
 
     transporter = nodemailer.createTransport({
       host: Deno.env.get("EMAIL_SERVER"),
@@ -28,10 +35,13 @@ export const email = () => {
     }
   };
 
-  const send = ({ to, mail }: { to: string; mail: { subject: string, text: string, html: string } }) => {
-    if (!transporter) return;
+  const sendRaw = async ({ to, mail }: RawEmailProps) => {
+    if (!isEnabled())
+      return console.warn("Cannot send email because is disabled!");
+    if (!transporter)
+      return console.warn(`Cannot send email because there's no transporter!`);
 
-    transporter.sendMail({
+    await transporter.sendMail({
       from: Deno.env.get("EMAIL_FROM"),
       to,
       subject: mail.subject,
@@ -41,6 +51,8 @@ export const email = () => {
   };
 
   return {
+    load,
     loadTransporter,
+    sendRaw,
   };
 };

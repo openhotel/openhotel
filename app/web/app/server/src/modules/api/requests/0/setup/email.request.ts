@@ -10,7 +10,7 @@ export const emailPatchRequest: RequestProps<{
   port?: number;
   user?: string;
   password?: string;
-  email?: string
+  email?: string;
 }> = {
   method: "PATCH",
   pathname: "/email",
@@ -18,27 +18,48 @@ export const emailPatchRequest: RequestProps<{
     bearer: AuthTokenPrefix.SETUP,
   },
   handler: async ({ data }) => {
-    await System.setup.setupEmail(
-      data?.enabled,
-      data?.server,
-      data?.port,
-      data?.user,
-      data?.password,
-      data?.email
-    );
+    try {
+      await System.setup.setupEmail(
+        data?.enabled,
+        data?.server,
+        data?.port,
+        data?.user,
+        data?.password,
+        data?.email,
+      );
+      await System.email.loadTransporter();
+    } catch (e) {
+      console.error(e);
+      return getResponse(HttpStatusCode.INTERNAL_SERVER_ERROR);
+    }
 
     return getResponse(HttpStatusCode.OK);
   },
 };
 
-export const captchaGetRequest: RequestProps = {
-  method: "GET",
-  pathname: "/captcha",
+export const emailGetRequest: RequestProps<{ email: string }> = {
+  method: "POST",
+  pathname: "/email",
   auth: {
     bearer: AuthTokenPrefix.SETUP,
   },
-  requiresCaptcha: true,
-  handler: async () => {
+  handler: async ({ data }) => {
+    if (!data?.email) return getResponse(HttpStatusCode.BAD_REQUEST);
+
+    try {
+      await System.email.sendRaw({
+        to: data.email,
+        mail: {
+          subject: "Setup email testing",
+          html: "<b>This a test email to check everything works.</b>",
+          text: "This a test email to check everything works.",
+        },
+      });
+    } catch (e) {
+      console.error(e);
+      return getResponse(HttpStatusCode.INTERNAL_SERVER_ERROR);
+    }
+
     return getResponse(HttpStatusCode.OK);
   },
 };

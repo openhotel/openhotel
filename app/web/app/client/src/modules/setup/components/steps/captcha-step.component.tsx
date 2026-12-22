@@ -48,7 +48,7 @@ export const CaptchaStepComponent: React.FC<
         pathname: "/0/setup/captcha",
         method: "PATCH",
         body: {
-          enabled: enabled ? "true" : "false",
+          enabled,
           url,
           siteKey: key,
           secretKey: secret,

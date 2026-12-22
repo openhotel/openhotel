@@ -11,7 +11,14 @@ export const setEnvVariable = async <T extends string>(
   const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const regex = new RegExp(`^${escapedKey}=.*$`, "m");
 
-  const line = `${key}=${value}`;
+  // Escape characters inside double quotes
+  const escapedValue = value
+    .replace(/\\/g, "\\\\")
+    .replace(/"/g, '\\"')
+    .replace(/\$/g, "\\$")
+    .replace(/`/g, "\\`");
+
+  const line = `${key}="${escapedValue}"`;
 
   const updated = regex.test(content)
     ? content.replace(regex, line)
@@ -19,4 +26,4 @@ export const setEnvVariable = async <T extends string>(
 
   await Deno.writeTextFile(envPath, updated);
   Deno.env.set(key, value);
-}
+};

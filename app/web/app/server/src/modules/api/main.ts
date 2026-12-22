@@ -79,7 +79,6 @@ export const api = () => {
                 return getResponse(HttpStatusCode.UNAUTHORIZED);
             }
 
-            console.log("test");
             return await foundRequest.handler({
               request,
               url,

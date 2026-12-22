@@ -28,6 +28,7 @@
     "jsr:@xtool/dayjs@0.1.4": "0.1.4",
     "jsr:@zip-js/zip-js@2.25.0": "2.25.0",
     "jsr:@zip-js/zip-js@2.7.53": "2.7.53",
+    "npm:@types/nodemailer@6.4.1": "6.4.1",
     "npm:async@^3.2.4": "3.2.6",
     "npm:block-stream2@^2.1.0": "2.1.0",
     "npm:browser-or-node@^2.1.1": "2.1.1",
@@ -185,6 +186,18 @@
       "os": ["win32"],
       "cpu": ["x64"]
     },
+    "@types/node@26.4.0": {
+      "integrity": "sha512-faiGnoIrLH/V8cibOMEAZ8pMw6oXqSukl29ra4mN8GdaB2ZewzeaLj+INpV5N+Z1eKWzY+IzaIZH2EIR6YZRNQ==",
+      "dependencies": [
+        "undici-types"
+      ]
+    },
+    "@types/nodemailer@6.4.1": {
+      "integrity": "sha512-8081UY/0XTTDpuGqCnDc8IY+Q3DSg604wB3dBH0CaZlj4nZWHWuxtZ3NRZ9c9WUrz1Vfm6wioAUnqL3bsh49uQ==",
+      "dependencies": [
+        "@types/node"
+      ]
+    },
     "async@3.2.6": {
       "integrity": "sha512-htCUDlxyyCLMgaM3xXg0C0LW2xqfuQ6p05pCEIsXuyQ+a1koYKTuBMzRNwmybfLgvJDMd0r1LTn4+E0Ti6C2AA=="
     },
@@ -321,6 +334,9 @@
       "dependencies": [
         "readable-stream"
       ]
+    },
+    "undici-types@8.3.0": {
+      "integrity": "sha512-j375ScV60dom+YkPFIfTLcOiPxkN/buHz5GobjLhixFuANaNs3C9l4GmrWqejgXWJ7BbJcFYpTEUkS1Ge8bpZQ=="
     },
     "util-deprecate@1.0.2": {
       "integrity": "sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw=="
@@ -478,6 +494,7 @@
   "workspace": {
     "dependencies": [
       "jsr:@da/bcrypt@1.0.1",
+      "npm:@types/nodemailer@6.4.1",
       "npm:nodemailer@6.9.15"
     ]
   }
