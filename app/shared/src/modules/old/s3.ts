@@ -1,7 +1,7 @@
 import { Client } from "@s3";
 import { walk } from "@std/fs";
 import { Buffer } from "node:buffer";
-import { S3Mutable, S3ObjectInfo, S3Props } from "@shared/types/s3.types.ts";
+import { __old_S3Mutable, __old_S3ObjectInfo, __old_S3Props } from "@shared/types/s3.types.ts";
 
 export const getS3 = ({
   endpoint,
@@ -11,7 +11,7 @@ export const getS3 = ({
   region,
   port,
   useSSL = true,
-}: S3Props): S3Mutable => {
+}: __old_S3Props): __old_S3Mutable => {
   const client = new Client({
     endPoint: endpoint,
     port,
@@ -26,11 +26,11 @@ export const getS3 = ({
     if (!bucketExists) client.makeBucket(bucket);
   };
 
-  const getFiles = (): Promise<S3ObjectInfo[]> =>
-    new Promise<S3ObjectInfo[]>((resolve, reject) => {
+  const getFiles = (): Promise<__old_S3ObjectInfo[]> =>
+    new Promise<__old_S3ObjectInfo[]>((resolve, reject) => {
       const stream = client.listObjects(bucket);
-      const data: S3ObjectInfo[] = [];
-      stream.on("data", (obj: S3ObjectInfo) => {
+      const data: __old_S3ObjectInfo[] = [];
+      stream.on("data", (obj: __old_S3ObjectInfo) => {
         data.push(obj);
       });
       stream.on("end", () => {
@@ -71,7 +71,7 @@ export const getS3 = ({
   const getPresignedUrl = (name: string, ttl: number): Promise<string> =>
     client.presignedGetObject(bucket, name, ttl);
 
-  const removeObjects = async (objects: S3ObjectInfo[]) => {
+  const removeObjects = async (objects: __old_S3ObjectInfo[]) => {
     await client.removeObjects(bucket, objects);
   };
 

@@ -1,4 +1,4 @@
-import { S3Props } from "@shared/types/s3.types.ts";
+import { __old_S3Props } from "@shared/types/s3.types.ts";
 
 export type DbProps = {
   pathname?: string;
@@ -7,7 +7,7 @@ export type DbProps = {
     onMigration?: boolean;
     password?: string;
     max?: number;
-    s3?: S3Props;
+    s3?: __old_S3Props;
   };
 };
 

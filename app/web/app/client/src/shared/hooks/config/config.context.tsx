@@ -1,5 +1,5 @@
 import React from "react";
-import { Config } from "shared/types/config.types.ts";
+import { Config } from "@shared/types/config.types.ts";
 
 export type ConfigState = {
   config: Config | null;

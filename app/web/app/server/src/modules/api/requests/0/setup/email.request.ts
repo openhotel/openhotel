@@ -3,30 +3,19 @@ import { System } from "modules/system/main.ts";
 import { AuthTokenPrefix } from "shared/enums/token.enums.ts";
 import { getResponse } from "@shared/utils/response.utils.ts";
 import { HttpStatusCode } from "@shared/enums/http-status-code.enums.ts";
+import { type EmailSetup } from "shared/types/setup.types.ts";
 
-export const emailPatchRequest: RequestProps<{
-  enabled: boolean;
-  server?: string;
-  port?: number;
-  user?: string;
-  password?: string;
-  email?: string;
-}> = {
+export const emailPatchRequest: RequestProps<EmailSetup> = {
   method: "PATCH",
   pathname: "/email",
   auth: {
     bearer: AuthTokenPrefix.SETUP,
   },
   handler: async ({ data }) => {
+    if (!data) return getResponse(HttpStatusCode.BAD_REQUEST);
+
     try {
-      await System.setup.setupEmail(
-        data?.enabled,
-        data?.server,
-        data?.port,
-        data?.user,
-        data?.password,
-        data?.email,
-      );
+      await System.setup.setupEmail(data);
       await System.email.loadTransporter();
     } catch (e) {
       console.error(e);

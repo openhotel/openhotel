@@ -46,6 +46,50 @@
           "error": "Invalid Secret Key"
         }
       },
+      "assets": {
+        "label": "Assets",
+        "title": "Assets",
+        "description": "Optionally store all assets in an S3-compatible bucket. The bucket must be public, with read-only access for anyone. If disabled, assets are saved to a local folder.",
+        "check": "Check connection",
+        "enabled": {
+          "title": "Use S3 storage"
+        },
+        "endPoint": {
+          "title": "Endpoint",
+          "description": "The URL of your S3-compatible service.",
+          "hint": "https://s3.eu-west-1.amazonaws.com",
+          "error": "Enter a valid endpoint URL"
+        },
+        "region": {
+          "title": "Region",
+          "description": "The region where your bucket is hosted.",
+          "hint": "eu-west-1",
+          "error": "Enter a valid region"
+        },
+        "accessKey": {
+          "title": "Access key",
+          "description": "The access key ID used to connect to the bucket.",
+          "hint": "Your access key ID",
+          "error": "Enter a valid access key"
+        },
+        "secretKey": {
+          "title": "Secret key",
+          "description": "The secret key paired with your access key.",
+          "hint": "Your secret access key",
+          "error": "Enter a valid secret key"
+        },
+        "bucket": {
+          "title": "Bucket",
+          "description": "The name of the bucket where assets will be stored.",
+          "hint": "my-assets",
+          "error": "Enter a valid bucket name"
+        },
+        "status": {
+          "unchecked": "Unchecked",
+          "reachable": "Reachable",
+          "not_reachable": "Not reachable"
+        }
+      },
       "hotel": {
         "label": "Hotel information",
         "title": "Hotel information",

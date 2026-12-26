@@ -14,6 +14,7 @@ export const tokenPostRequest: RequestProps<{ code: string }> = {
       return getResponse(HttpStatusCode.OK, {
         token,
       });
+      
     } catch {
       return getResponse(HttpStatusCode.UNAUTHORIZED);
     }

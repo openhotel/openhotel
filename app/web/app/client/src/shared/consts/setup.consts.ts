@@ -40,6 +40,14 @@ const CaptchaStepComponent: React.ComponentType<SetupStepProps> = lazy(() =>
   ),
 );
 
+const AssetsStepComponent: React.ComponentType<SetupStepProps> = lazy(() =>
+  import("modules/setup/components/steps/assets-step.component.tsx").then(
+    (m) => ({
+      default: m.AssetsStepComponent,
+    }),
+  ),
+);
+
 const EmailStepComponent: React.ComponentType<SetupStepProps> = lazy(() =>
   import("modules/setup/components/steps/email-step.component.tsx").then(
     (m) => ({
@@ -178,6 +186,59 @@ export const CAPTCHA_SETUP_SCHEMA = z
         code: "custom",
         path: ["secret"],
         message: "setup.steps.captcha.secret.error",
+      });
+    }
+  });
+
+export const S3_ASSETS_SETUP_SCHEMA = z
+  .object({
+    enabled: z.boolean(),
+    bucket: z.string(),
+    accessKey: z.string(),
+    secretKey: z.string(),
+    endPoint: z.string(),
+    region: z.string(),
+  })
+  .superRefine((data, ctx) => {
+    if (!data.enabled) return;
+
+    if (!data.bucket.trim()) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["bucket"],
+        message: "setup.steps.assets.bucket.error",
+      });
+    }
+
+    if (!data.accessKey.trim()) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["accessKey"],
+        message: "setup.steps.assets.access_key.error",
+      });
+    }
+
+    if (!data.secretKey.trim()) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["secretKey"],
+        message: "setup.steps.assets.secret_key.error",
+      });
+    }
+
+    if (!z.url().safeParse(data.endPoint).success) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["endPoint"],
+        message: "setup.steps.assets.end_point.error",
+      });
+    }
+
+    if (!data.region.trim()) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["region"],
+        message: "setup.steps.assets.region.error",
       });
     }
   });
@@ -337,6 +398,12 @@ export const SETUP_STEPS = [
     label: "setup.steps.captcha.label",
     render: CaptchaStepComponent,
     schema: CAPTCHA_SETUP_SCHEMA,
+  },
+  {
+    key: "assets",
+    label: "setup.steps.assets.label",
+    render: AssetsStepComponent,
+    schema: S3_ASSETS_SETUP_SCHEMA,
   },
   {
     key: "hotel",

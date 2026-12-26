@@ -4,6 +4,7 @@ import { setup } from "./setup.ts";
 import { tokens } from "./tokens.ts";
 import { captcha } from "./captcha.ts";
 import { email } from "./email.ts";
+import { assets } from "./assets.ts";
 
 export const System = (() => {
   const $captcha = captcha();
@@ -11,12 +12,14 @@ export const System = (() => {
   const $setup = setup();
   const $api = api();
   const $email = email();
+  const $assets = assets();
 
   let $version = "development";
 
   const load = async ({ version }: SystemProps) => {
     $version = version === "__VERSION__" ? $version : version;
 
+    await $assets.load();
     await $email.load();
     await $captcha.load();
     await $setup.load();
@@ -39,6 +42,7 @@ export const System = (() => {
     tokens: $tokens,
     setup: $setup,
     api: $api,
-    email: $email
+    email: $email,
+    assets: $assets
   };
 })();

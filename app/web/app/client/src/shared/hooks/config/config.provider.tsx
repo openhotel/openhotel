@@ -2,7 +2,7 @@ import React, { ReactNode, useCallback, useEffect, useState } from "react";
 import { ConfigContext } from "./config.context";
 import { useCaptcha } from "../use-captcha.tsx";
 import { useApi } from "../use-api.tsx";
-import { Config } from "shared/types/config.types.ts";
+import { Config } from "@shared/types/config.types.ts";
 
 type ConfigProps = {
   children: ReactNode;

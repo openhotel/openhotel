@@ -13,6 +13,7 @@ import {
   REGISTRATION_SETUP_SCHEMA,
   SETUP_STEPS,
   WELCOME_SETUP_SCHEMA,
+type S3_ASSETS_SETUP_SCHEMA,
 } from "shared/consts/setup.consts.ts";
 
 export type SetupStepProps<StepData = any> = {
@@ -59,6 +60,7 @@ export type ModeStepForm = z.infer<typeof MODE_SETUP_SCHEMA>;
 export type RegistrationStepForm = z.infer<typeof REGISTRATION_SETUP_SCHEMA>;
 export type AdminStepForm = z.infer<typeof ADMIN_SETUP_SCHEMA>;
 export type CaptchaStepForm = z.infer<typeof CAPTCHA_SETUP_SCHEMA>;
+export type S3AssetsStepForm = z.infer<typeof S3_ASSETS_SETUP_SCHEMA>;
 export type EmailStepForm = z.infer<typeof EMAIL_SETUP_SCHEMA>;
 export type HotelStepForm = z.infer<typeof HOTEL_SETUP_SCHEMA>;
 export type ManagedNetworkStepForm = z.infer<

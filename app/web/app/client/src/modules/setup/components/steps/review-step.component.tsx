@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from "react";
+import React, { SubmitEvent, useCallback, useMemo } from "react";
 import { ButtonComponent } from "shared/components/forms/button.component.tsx";
 import { useTranslation } from "react-i18next";
 import { SetupFormData, SetupStepProps } from "shared/types/setup.types.ts";
@@ -9,17 +9,22 @@ export const ReviewStepComponent: React.FC<SetupStepProps> = ({
 }) => {
   const { t } = useTranslation();
 
-  useEffect(() => {
-    console.log(Object.keys(setupData!));
-  }, []);
-
   const setupKeys = useMemo(
     () => Object.keys(setupData!) as unknown[] as (keyof SetupFormData)[],
     [setupData],
   );
 
+  const onSubmit = useCallback(
+    (event: SubmitEvent<HTMLFormElement>) => {
+      event.preventDefault();
+      
+      console.log(setupData);
+    },
+    [setupData],
+  );
+
   return (
-    <form className="p-card flex gap-6 flex-col">
+    <form className="p-card flex gap-6 flex-col" onSubmit={onSubmit}>
       <div className="flex gap-3 flex-col">
         <label className="title">{t("setup.steps.review.title")}</label>
         <label>{t("setup.steps.review.description")}</label>
