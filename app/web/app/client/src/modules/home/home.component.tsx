@@ -1,33 +1,23 @@
-import React, { useEffect } from "react";
+import React, { useCallback, useEffect } from "react";
 import { MainCardComponent } from "shared/components/main-card.component.tsx";
-import { NavBarComponent } from "shared/components/nav-bar.component.tsx";
-import { useNavigate } from "react-router";
-import { SETUP_PATH } from "shared/consts/setup.consts.ts";
+import { Link, useNavigate } from "react-router";
+import { ButtonComponent } from "shared/components/forms/button.component.tsx";
 
 export const HomeComponent: React.FC = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    navigate(SETUP_PATH);
+    // navigate(SETUP_PATH);
   }, []);
+
+  const onClickNavBarItem = useCallback(() => {}, []);
 
   return (
     <div>
-      <MainCardComponent>
-        <NavBarComponent
-          items={[
-            {
-              key: "home",
-              label: "Home",
-            },
-            {
-              key: "news",
-              label: "News",
-            },
-          ]}
-          selectedItem="home"
-        />
-      </MainCardComponent>
+      <MainCardComponent></MainCardComponent>
+      <Link to="/account">
+        <ButtonComponent>Account</ButtonComponent>
+      </Link>
     </div>
   );
 };

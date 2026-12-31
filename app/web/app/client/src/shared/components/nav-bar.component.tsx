@@ -2,17 +2,17 @@ import React from "react";
 import { NavItem } from "shared/types/navigation.types.ts";
 import { ButtonComponent } from "shared/components/forms/button.component.tsx";
 
-type Props = {
-  items?: NavItem[];
+type Props<Extra = {}> = {
+  items?: NavItem<Extra>[];
   selectedItem?: string;
-  onClickItem?: (item: NavItem) => void;
+  onClickItem?: (item: NavItem<Extra>) => void;
 };
 
-export const NavBarComponent: React.FC<Props> = ({
+export const NavBarComponent = <Extra = {},>({
   items,
   selectedItem,
   onClickItem,
-}) => {
+}: Props<Extra>) => {
   return (
     <>
       {items?.map((item) => (

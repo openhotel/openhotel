@@ -53,7 +53,7 @@ html {
 }
 
 @utility p-card {
-  @apply p-6;
+  @apply p-5;
 }
 
 @utility title {

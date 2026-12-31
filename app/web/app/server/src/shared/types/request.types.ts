@@ -1,7 +1,5 @@
 import { AuthTokenPrefix } from "shared/enums/token.enums.ts";
 
-export type RequestAccess = "public" | "setup" | "token";
-
 export type BaseRequestHandlerProps<Data> = {
   request: Request;
   url: URL;

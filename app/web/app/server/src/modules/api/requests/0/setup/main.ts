@@ -7,7 +7,6 @@ import { s3Requests } from "./s3/main.ts";
 
 export const setupRequests = getRequestPath(
   "/setup",
-  mainPostRequest,
   tokenPostRequest,
   captchaPatchRequest,
   captchaGetRequest,
