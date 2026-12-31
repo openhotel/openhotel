@@ -1,0 +1,8 @@
+{
+  "toolchain": {
+    "deno": "2.9.8",
+    "node": "22.22.2",
+    "typescript": "5.9.3",
+    "prettier": "3.9.5"
+  }
+}

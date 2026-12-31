@@ -1,26 +1,23 @@
-import React from "react";
-import { ButtonComponent } from "@openhotel/web-components";
+import React, { useCallback, useEffect } from "react";
+import { MainCardComponent } from "shared/components/main-card.component.tsx";
+import { Link, useNavigate } from "react-router";
+import { ButtonComponent } from "shared/components/forms/button.component.tsx";
 
 export const HomeComponent: React.FC = () => {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    // navigate(SETUP_PATH);
+  }, []);
+
+  const onClickNavBarItem = useCallback(() => {}, []);
+
   return (
     <div>
-      <h2>Home</h2>
-      <label>
-        {/*{account*/}
-        {/*  ? `Welcome back ${account.username}!`*/}
-        {/*  : "Welcome to OpenHotel!"}*/}
-      </label>
-      <p />
-      <ButtonComponent
-        color="yellow"
-        variant="3d"
-        onPointerDown={() =>
-          window.location.replace("https://client.openhotel.club")
-        }
-      >
-        Play!
-      </ButtonComponent>
-      <p />
+      <MainCardComponent></MainCardComponent>
+      <Link to="/account">
+        <ButtonComponent>Account</ButtonComponent>
+      </Link>
     </div>
   );
 };

@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [openhotel, auth, web, static, asset-editor]
+        app: [openhotel, web]
 
     defaults:
       run:
@@ -58,11 +58,7 @@ jobs:
       matrix:
         app:
           - openhotel/app/server
-          - auth/app/server
           - web/app/server
-          - static/app/server
-          - asset-editor/app/server
-          - onet
 
     defaults:
       run:

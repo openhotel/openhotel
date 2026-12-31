@@ -87,21 +87,6 @@ services:
       - "openhotel-data:/app"
     profiles: ["openhotel", "all"]
 
-  auth:
-    <<: *app
-    container_name: openhotel-auth
-    environment:
-      REPO: openhotel/openhotel
-      VERSION: ${VERSION:-latest}
-      PRERELEASE: ${PRERELEASE:-false}
-      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
-      APP: auth
-    ports:
-      - "${AUTH_PORT:-2020-2024}:2024"
-    volumes:
-      - "openhotel-auth:/app"
-    profiles: ["auth", "all"]
-
   web:
     <<: *app
     container_name: openhotel-web
@@ -117,55 +102,6 @@ services:
       - "openhotel-web:/app"
     profiles: ["web", "all"]
 
-  onet:
-    <<: *app
-    container_name: openhotel-onet
-    environment:
-      REPO: openhotel/openhotel
-      VERSION: ${VERSION:-latest}
-      PRERELEASE: ${PRERELEASE:-false}
-      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
-      APP: onet
-    ports:
-      - "${ONET_PORT:-9400-9410}:9400"
-    volumes:
-      - "openhotel-onet:/app"
-    profiles: ["onet", "all"]
-
-  static:
-    <<: *app
-    container_name: openhotel-static
-    environment:
-      REPO: openhotel/openhotel
-      VERSION: ${VERSION:-latest}
-      PRERELEASE: ${PRERELEASE:-false}
-      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
-      APP: static
-    ports:
-      - "${STATIC_PORT:-1995-1999}:1995"
-    volumes:
-      - "openhotel-static:/app"
-    profiles: ["static", "all"]
-
-  asset-editor:
-    <<: *app
-    container_name: openhotel-asset-editor
-    environment:
-      REPO: openhotel/openhotel
-      VERSION: ${VERSION:-latest}
-      PRERELEASE: ${PRERELEASE:-false}
-      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
-      APP: asset-editor
-    ports:
-      - "${ASSET_EDITOR_PORT:-2030-2039}:2030"
-    volumes:
-      - "openhotel-asset-editor:/app"
-    profiles: ["asset-editor", "all"]
-
 volumes:
   openhotel-data: null
-  openhotel-auth: null
   openhotel-web: null
-  openhotel-onet: null
-  openhotel-static: null
-  openhotel-asset-editor: null

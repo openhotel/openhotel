@@ -91,3 +91,14 @@ export const encryptToken = (token: string): string =>
 
 export const compareToken = (token: string, tokenHash: string): boolean =>
   bcrypt.compareSync(token, tokenHash);
+
+export const computeSha256 = async (fileBytes: Uint8Array): Promise<string> => {
+  const buffer = new ArrayBuffer(fileBytes.byteLength);
+  new Uint8Array(buffer).set(fileBytes);
+
+  const digest = await globalThis.crypto.subtle.digest("SHA-256", buffer);
+
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+};

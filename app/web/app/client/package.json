@@ -3,28 +3,35 @@
   "license": "CC BY-NC-SA 4.0",
   "devDependencies": {
     "@rollup/plugin-alias": "5.1.0",
+    "@tailwindcss/vite": "4.3.5",
     "@types/node": "22.13.9",
-    "@types/react": "18.3.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
     "vite": "8.3.3",
     "vite-tsconfig-paths": "4.3.2"
   },
   "dependencies": {
-    "@openhotel/web-components": "0.3.9",
+    "@cap.js/widget": "0.1.63",
+    "@hookform/resolvers": "7.0.8",
+    "@thumbmarkjs/thumbmarkjs": "^0.19.1",
     "@vitejs/plugin-react": "6.0.3",
     "dayjs": "1.11.21",
+    "i18next": "^27.2.4",
+    "i18next-http-backend": "^4.1.1",
     "js-cookie": "3.0.7",
     "qrcode": "1.5.4",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
-    "react-router": "7.18.2",
-    "react-router-dom": "7.18.2",
-    "sass": "1.77.8",
-    "ulidx": "2.4.1"
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "^7.92.0",
+    "react-i18next": "^18.0.3",
+    "react-router": "7.18.6",
+    "tailwindcss": "4.3.5",
+    "ulidx": "2.4.1",
+    "zod": "4.6.7"
   },
   "packageManager": "yarn@4.6.0",
   "scripts": {
     "start": "vite --host",
-    "build": "vite build",
-    "link:components": "npm link @openhotel/web-components"
+    "build": "vite build"
   }
 }
